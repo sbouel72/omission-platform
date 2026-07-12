@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Wiki Workbench — Wikipedia research &amp; code editor</title>
+<meta name="description" content="Search Wikipedia, read articles, pull their wikitext into a real editor, and build citations — all in one page, all in your browser."/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f7f6f3;
+  --panel:#ffffff;
+  --border:#e2ded6;
+  --ink:#22211e;
+  --muted:#6f6a60;
+  --faint:#a39d90;
+  --accent:#1f5fa8;
+  --accent-soft:#e8f0fa;
+  --green:#2e7d4f;
+  --red:#b3423f;
+  --amber:#9a6b1f;
+  --code-bg:#f2f0eb;
+  --mono:ui-monospace,'SF Mono','Cascadia Code',Consolas,Menlo,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --tok-kw:#8a3fa8;
+  --tok-str:#2e7d4f;
+  --tok-num:#b3572a;
+  --tok-com:#96917f;
+  --tok-tag:#1f5fa8;
+  --tok-attr:#9a6b1f;
+  --tok-tpl:#b3423f;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#191a1c;
+    --panel:#212327;
+    --border:#33363c;
+    --ink:#e6e4df;
+    --muted:#a09a8e;
+    --faint:#6b675e;
+    --accent:#6ea7e0;
+    --accent-soft:#26313f;
+    --green:#7cc39a;
+    --red:#e08a87;
+    --amber:#d9b06a;
+    --code-bg:#1b1c1f;
+    --tok-kw:#c792ea;
+    --tok-str:#8fd3a8;
+    --tok-num:#e0916a;
+    --tok-com:#6b675e;
+    --tok-tag:#7fb4ea;
+    --tok-attr:#d9b06a;
+    --tok-tpl:#e08a87;
+  }
+}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55;display:flex;flex-direction:column}
+button{font-family:inherit;font-size:13px;cursor:pointer;border:1px solid var(--border);background:var(--panel);color:var(--ink);border-radius:6px;padding:6px 12px;transition:background .12s,border-color .12s}
+button:hover{border-color:var(--accent);background:var(--accent-soft)}
+button:disabled{opacity:.45;cursor:default;pointer-events:none}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+button.primary:hover{filter:brightness(1.08)}
+input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:7px 10px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+a{color:var(--accent)}
+::selection{background:var(--accent);color:#fff}
+
+/* ---------- header ---------- */
+header{border-bottom:1px solid var(--border);background:var(--panel);padding:14px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.brand{display:flex;flex-direction:column;min-width:200px}
+.brand b{font-size:17px;letter-spacing:-.01em}
+.brand span{font-size:12px;color:var(--muted)}
+#searchForm{display:flex;gap:8px;flex:1;min-width:260px;max-width:640px}
+#langSel{width:74px;flex-shrink:0;font-family:var(--mono);font-size:13px}
+#searchBox{flex:1}
+.header-links{margin-left:auto;font-size:12px;color:var(--faint)}
+
+/* ---------- layout ---------- */
+main{flex:1;display:grid;grid-template-columns:minmax(340px,42%) 1fr;gap:0;min-height:0}
+@media(max-width:900px){
+  main{grid-template-columns:1fr;grid-template-rows:auto auto}
+  .pane{max-height:80vh}
+}
+.pane{display:flex;flex-direction:column;min-height:0;min-width:0}
+#researchPane{border-right:1px solid var(--border)}
+@media(max-width:900px){#researchPane{border-right:none;border-bottom:1px solid var(--border)}}
+
+/* ---------- tabs ---------- */
+.tabs{display:flex;gap:2px;padding:10px 14px 0;border-bottom:1px solid var(--border);background:var(--panel)}
+.tab{border:1px solid transparent;border-bottom:none;background:none;border-radius:8px 8px 0 0;padding:7px 16px;font-size:13px;color:var(--muted)}
+.tab:hover{color:var(--ink);background:var(--accent-soft);border-color:transparent}
+.tab.active{background:var(--bg);border-color:var(--border);color:var(--ink);font-weight:600;position:relative;top:1px}
+.tab .count{font-family:var(--mono);font-size:11px;color:var(--faint);margin-left:5px}
+.panel{flex:1;overflow-y:auto;padding:16px 18px;display:none;min-height:0}
+.panel.active{display:block}
+
+/* ---------- search results ---------- */
+.hint{color:var(--muted);font-size:14px;max-width:46ch;line-height:1.6}
+.hint code{font-family:var(--mono);font-size:12px;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+.result{padding:12px 12px 12px 14px;border:1px solid var(--border);border-radius:8px;margin-bottom:10px;cursor:pointer;background:var(--panel);transition:border-color .12s}
+.result:hover{border-color:var(--accent)}
+.result h3{font-size:15px;margin-bottom:3px;color:var(--accent)}
+.result p{font-size:13px;color:var(--muted)}
+.result mark{background:none;color:var(--ink);font-weight:700}
+.result .meta{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:5px}
+.status-line{font-size:12px;color:var(--faint);margin-bottom:12px;font-family:var(--mono)}
+
+/* ---------- article view ---------- */
+.article-head h2{font-size:22px;line-height:1.25;margin-bottom:4px}
+.article-head .desc{color:var(--muted);font-size:14px;margin-bottom:10px}
+.article-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.article-body{font-size:14.5px;line-height:1.65;border-top:1px solid var(--border);padding-top:14px}
+.article-body h2,.article-body h3{margin:18px 0 8px;font-size:16px}
+.article-body p{margin-bottom:12px}
+.article-body ul,.article-body ol{margin:0 0 12px 22px}
+.thumb{float:right;max-width:160px;margin:0 0 12px 14px;border-radius:6px;border:1px solid var(--border)}
+
+/* ---------- citations ---------- */
+.cite-block{margin-bottom:14px}
+.cite-block .cite-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.cite-block .cite-label button{font-size:11px;padding:2px 8px}
+.cite-text{font-family:var(--mono);font-size:12px;background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:10px 12px;white-space:pre-wrap;word-break:break-word}
+
+/* ---------- notes ---------- */
+#notesArea{width:100%;height:calc(100% - 46px);min-height:220px;resize:none;font-family:var(--mono);font-size:13px;line-height:1.6;padding:12px}
+.notes-bar{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+.notes-bar .spacer{flex:1}
+.notes-bar .saved{font-size:11px;color:var(--faint);font-family:var(--mono)}
+
+/* ---------- editor ---------- */
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px;border-bottom:1px solid var(--border);background:var(--panel);align-items:center}
+.toolbar .sep{width:1px;height:22px;background:var(--border)}
+.toolbar select{font-size:13px;padding:5px 8px}
+.editor-stack{flex:1;position:relative;min-height:0;display:flex}
+.gutter{font-family:var(--mono);font-size:13px;line-height:1.6;padding:12px 8px 12px 0;text-align:right;color:var(--faint);background:var(--code-bg);border-right:1px solid var(--border);min-width:44px;user-select:none;overflow:hidden;white-space:pre}
+.code-wrap{position:relative;flex:1;min-width:0}
+#hl,#editor{font-family:var(--mono);font-size:13px;line-height:1.6;tab-size:2;padding:12px 14px;white-space:pre;word-wrap:normal;overflow:auto;width:100%;height:100%;position:absolute;top:0;left:0;border:none;border-radius:0;margin:0}
+#hl{pointer-events:none;color:var(--ink);background:transparent;z-index:1;overflow:hidden}
+#editor{background:transparent;color:transparent;caret-color:var(--ink);resize:none;z-index:2}
+#editor::selection{background:rgba(110,150,220,.28);color:transparent}
+.tok-kw{color:var(--tok-kw)}.tok-str{color:var(--tok-str)}.tok-num{color:var(--tok-num)}
+.tok-com{color:var(--tok-com);font-style:italic}.tok-tag{color:var(--tok-tag)}
+.tok-attr{color:var(--tok-attr)}.tok-tpl{color:var(--tok-tpl)}
+.tok-h{color:var(--tok-tag);font-weight:700}.tok-link{color:var(--tok-str)}
+
+/* find bar */
+#findBar{display:none;gap:8px;padding:8px 14px;border-bottom:1px solid var(--border);background:var(--panel);align-items:center;flex-wrap:wrap}
+#findBar.open{display:flex}
+#findBar input{width:180px;font-size:13px;padding:5px 8px}
+#findCount{font-family:var(--mono);font-size:11px;color:var(--faint);min-width:60px}
+
+/* preview */
+#preview{display:none;flex:1;overflow:auto;padding:20px 24px;min-height:0;font-size:15px;line-height:1.65}
+#preview.open{display:block}
+.editor-stack.hidden{display:none}
+#preview h1,#preview h2,#preview h3,#preview h4{margin:20px 0 8px;line-height:1.3}
+#preview h1{font-size:24px;border-bottom:1px solid var(--border);padding-bottom:6px}
+#preview h2{font-size:20px;border-bottom:1px solid var(--border);padding-bottom:4px}
+#preview h3{font-size:17px}
+#preview p{margin-bottom:12px}
+#preview ul,#preview ol{margin:0 0 12px 24px}
+#preview blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--muted);margin-bottom:12px}
+#preview pre{background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:12px;overflow-x:auto;font-family:var(--mono);font-size:13px;margin-bottom:12px}
+#preview code{font-family:var(--mono);font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+#preview pre code{background:none;padding:0}
+#preview .tpl{display:inline-block;background:var(--accent-soft);border:1px solid var(--border);border-radius:4px;font-family:var(--mono);font-size:12px;padding:0 6px;color:var(--accent)}
+#preview .refmark{font-size:11px;vertical-align:super;color:var(--accent);font-family:var(--mono)}
+#preview table{border-collapse:collapse;margin-bottom:14px}
+#preview td,#preview th{border:1px solid var(--border);padding:5px 10px;font-size:13px}
+#previewFrame{width:100%;height:100%;border:none;background:#fff}
+
+/* status bar */
+.statusbar{display:flex;gap:18px;padding:6px 14px;border-top:1px solid var(--border);background:var(--panel);font-family:var(--mono);font-size:11px;color:var(--muted);flex-wrap:wrap}
+.statusbar .right{margin-left:auto;display:flex;gap:18px}
+#saveState.dirty{color:var(--amber)}
+#saveState.saved{color:var(--green)}
+
+/* toast */
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:9px 18px;border-radius:8px;font-size:13px;transition:transform .2s;z-index:99;pointer-events:none}
+#toast.show{transform:translateX(-50%) translateY(0)}
+
+footer{border-top:1px solid var(--border);padding:10px 20px;font-size:12px;color:var(--faint);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <b>Wiki Workbench</b>
+    <span>Research Wikipedia. Edit the source. Nothing leaves your browser.</span>
+  </div>
+  <form id="searchForm">
+    <select id="langSel" title="Wikipedia language edition">
+      <option value="en" selected>en</option>
+      <option value="de">de</option>
+      <option value="fr">fr</option>
+      <option value="es">es</option>
+      <option value="it">it</option>
+      <option value="nl">nl</option>
+      <option value="pt">pt</option>
+      <option value="sv">sv</option>
+      <option value="pl">pl</option>
+      <option value="ja">ja</option>
+      <option value="zh">zh</option>
+      <option value="ar">ar</option>
+      <option value="ru">ru</option>
+    </select>
+    <input id="searchBox" type="search" placeholder="Search Wikipedia — try “Ada Lovelace”" autocomplete="off"/>
+    <button type="submit" class="primary">Search</button>
+  </form>
+  <div class="header-links">Powered by the public Wikipedia API</div>
+</header>
+
+<main>
+  <!-- ============ LEFT: RESEARCH ============ -->
+  <section class="pane" id="researchPane">
+    <div class="tabs">
+      <button class="tab active" data-panel="resultsPanel">Results<span class="count" id="resultCount"></span></button>
+      <button class="tab" data-panel="articlePanel">Article</button>
+      <button class="tab" data-panel="citePanel">Cite</button>
+      <button class="tab" data-panel="notesPanel">Notes</button>
+    </div>
+
+    <div class="panel active" id="resultsPanel">
+      <p class="hint">Type a topic above and hit Search. Results land here. Click one to read it, grab its citations, or pull its wikitext straight into the editor on the right.<br/><br/>Everything runs client-side against Wikipedia's open API — no account, no key, no server of ours in the middle.</p>
+    </div>
+
+    <div class="panel" id="articlePanel">
+      <p class="hint">No article open yet. Pick one from your search results.</p>
+    </div>
+
+    <div class="panel" id="citePanel">
+      <p class="hint">Open an article first. This tab builds ready-to-paste citations for it — APA, MLA, Chicago, BibTeX, and the <code>{{cite web}}</code> template Wikipedia itself uses.</p>
+    </div>
+
+    <div class="panel" id="notesPanel">
+      <div class="notes-bar">
+        <button id="notesExport">Download .md</button>
+        <button id="notesClear">Clear</button>
+        <span class="spacer"></span>
+        <span class="saved" id="notesSaved"></span>
+      </div>
+      <textarea id="notesArea" placeholder="Scratchpad for your research. Saved locally as you type — it survives a page reload. The Cite tab can append citations here for you."></textarea>
+    </div>
+  </section>
+
+  <!-- ============ RIGHT: EDITOR ============ -->
+  <section class="pane" id="editorPane">
+    <div class="toolbar">
+      <select id="modeSel" title="Language mode">
+        <option value="wikitext">Wikitext</option>
+        <option value="markdown">Markdown</option>
+        <option value="html">HTML</option>
+        <option value="css">CSS</option>
+        <option value="js">JavaScript</option>
+        <option value="plain">Plain text</option>
+      </select>
+      <button id="loadSourceBtn" disabled title="Fetch the open article's wikitext into the editor">Load article source</button>
+      <span class="sep"></span>
+      <button id="previewBtn">Preview</button>
+      <button id="findBtn" title="Ctrl+F / Cmd+F">Find</button>
+      <span class="sep"></span>
+      <button id="copyBtn">Copy</button>
+      <button id="downloadBtn">Download</button>
+      <button id="clearBtn">Clear</button>
+    </div>
+
+    <div id="findBar">
+      <input id="findInput" placeholder="Find"/>
+      <input id="replaceInput" placeholder="Replace with"/>
+      <button id="findNextBtn">Next</button>
+      <button id="replaceBtn">Replace</button>
+      <button id="replaceAllBtn">All</button>
+      <span id="findCount"></span>
+      <button id="findCloseBtn" title="Close">✕</button>
+    </div>
+
+    <div class="editor-stack" id="editorStack">
+      <div class="gutter" id="gutter">1</div>
+      <div class="code-wrap">
+        <pre id="hl" aria-hidden="true"></pre>
+        <textarea id="editor" spellcheck="false" placeholder="Write here, or open an article and hit “Load article source” to edit its wikitext."></textarea>
+      </div>
+    </div>
+
+    <div id="preview"></div>
+
+    <div class="statusbar">
+      <span id="posInfo">Ln 1, Col 1</span>
+      <span id="wordInfo">0 words</span>
+      <span id="charInfo">0 chars</span>
+      <div class="right">
+        <span id="docInfo">untitled</span>
+        <span id="saveState"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Wiki Workbench — a single-file tool. Open the source of this page to see how it works.</span>
+  <span>Article text &amp; API © Wikipedia contributors, CC BY-SA 4.0</span>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+'use strict';
+/* =========================================================
+   Wiki Workbench
+   One file. Two halves.
+   Left: search Wikipedia, read, cite, take notes.
+   Right: a small code editor with syntax highlighting,
+          live preview, find & replace, and local autosave.
+   ========================================================= */
+
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+/* ---------- toast ---------- */
+let toastTimer;
+function toast(msg){
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.addEventListener('click', ()=>switchTab(tab.dataset.panel));
+});
+function switchTab(panelId){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active', t.dataset.panel===panelId));
+  document.querySelectorAll('#researchPane .panel').forEach(p=>p.classList.toggle('active', p.id===panelId));
+}
+
+/* =========================================================
+   WIKIPEDIA API
+   ========================================================= */
+const API = lang => `https://${lang}.wikipedia.org/w/api.php`;
+let currentArticle = null;   // {title, lang, url, description, extractHtml, thumb, touched, revid}
+
+async function apiGet(lang, params){
+  const qs = new URLSearchParams({format:'json', origin:'*', formatversion:'2', ...params});
+  const res = await fetch(`${API(lang)}?${qs}`);
+  if(!res.ok) throw new Error(`Wikipedia API returned ${res.status}`);
+  return res.json();
+}
+
+/* ---------- search ---------- */
+$('searchForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const q = $('searchBox').value.trim();
+  if(!q) return;
+  const lang = $('langSel').value;
+  const panel = $('resultsPanel');
+  switchTab('resultsPanel');
+  panel.innerHTML = '<p class="status-line"><span class="spin"></span>searching…</p>';
+  try{
+    const data = await apiGet(lang, {
+      action:'query', list:'search', srsearch:q, srlimit:'20',
+      srprop:'snippet|timestamp|wordcount'
+    });
+    renderResults(data.query.search, data.query.searchinfo?.totalhits ?? 0, lang);
+  }catch(err){
+    panel.innerHTML = `<p class="hint">Search failed: ${esc(err.message)}.<br/>Check your connection and try again — the request goes straight to ${esc(lang)}.wikipedia.org.</p>`;
+  }
+});
+
+function renderResults(hits, total, lang){
+  const panel = $('resultsPanel');
+  $('resultCount').textContent = hits.length ? hits.length : '';
+  if(!hits.length){
+    panel.innerHTML = '<p class="hint">Nothing came back for that. Wikipedia search is literal-minded — try fewer words, or a different spelling.</p>';
+    return;
+  }
+  panel.innerHTML = `<p class="status-line">${total.toLocaleString()} pages match · showing ${hits.length}</p>`;
+  for(const h of hits){
+    // The API marks matches with <span class="searchmatch">. Swap those for
+    // placeholders, escape everything else, then restore them as <mark>.
+    const snip = esc(
+      h.snippet.replace(/<span class="searchmatch">/g,'\u0001').replace(/<\/span>/g,'\u0002')
+    ).replace(/\u0001/g,'<mark>').replace(/\u0002/g,'</mark>');
+    const el = document.createElement('div');
+    el.className = 'result';
+    el.innerHTML = `<h3>${esc(h.title)}</h3><p>${snip}…</p>
+      <div class="meta">${(h.wordcount||0).toLocaleString()} words · last edited ${h.timestamp ? h.timestamp.slice(0,10) : '—'}</div>`;
+    el.addEventListener('click', ()=>openArticle(h.title, lang));
+    panel.appendChild(el);
+  }
+}
+
+/* ---------- article ---------- */
+async function openArticle(title, lang){
+  const panel = $('articlePanel');
+  switchTab('articlePanel');
+  panel.innerHTML = '<p class="status-line"><span class="spin"></span>loading article…</p>';
+  try{
+    const data = await apiGet(lang, {
+      action:'query', titles:title, redirects:'1',
+      prop:'extracts|info|pageimages|description|revisions',
+      exintro:'0', exsectionformat:'wiki', explaintext:'0', exchars:'6000',
+      inprop:'url', piprop:'thumbnail', pithumbsize:'320',
+      rvprop:'ids|timestamp', rvlimit:'1'
+    });
+    const page = data.query.pages[0];
+    if(!page || page.missing) throw new Error('page not found');
+    currentArticle = {
+      title: page.title,
+      lang,
+      url: page.fullurl || `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(page.title.replace(/ /g,'_'))}`,
+      description: page.description || '',
+      extractHtml: page.extract || '',
+      thumb: page.thumbnail?.source || null,
+      touched: page.revisions?.[0]?.timestamp || page.touched || '',
+      revid: page.revisions?.[0]?.revid || page.lastrevid || null
+    };
+    renderArticle();
+    renderCitations();
+    $('loadSourceBtn').disabled = false;
+  }catch(err){
+    panel.innerHTML = `<p class="hint">Couldn't load that article: ${esc(err.message)}.</p>`;
+  }
+}
+
+function renderArticle(){
+  const a = currentArticle;
+  const panel = $('articlePanel');
+  panel.innerHTML = '';
+  const head = document.createElement('div');
+  head.className = 'article-head';
+  head.innerHTML = `
+    <h2>${esc(a.title)}</h2>
+    ${a.description ? `<div class="desc">${esc(a.description)}</div>` : ''}
+    <div class="article-actions">
+      <button id="artOpenBtn">Open on Wikipedia ↗</button>
+      <button id="artSourceBtn" class="primary">Edit wikitext →</button>
+      <button id="artCiteBtn">Cite</button>
+    </div>`;
+  panel.appendChild(head);
+
+  const body = document.createElement('div');
+  body.className = 'article-body';
+  // The extract is HTML that Wikipedia's own API generated and sanitised.
+  if(a.thumb){
+    const img = document.createElement('img');
+    img.src = a.thumb; img.className = 'thumb'; img.alt = '';
+    body.appendChild(img);
+  }
+  body.insertAdjacentHTML('beforeend', a.extractHtml || '<p><i>No extract available.</i></p>');
+  body.insertAdjacentHTML('beforeend',
+    `<p style="color:var(--faint);font-size:12px;margin-top:14px">Showing the lead section only. The full article lives on Wikipedia — and its complete source is one click away in the editor.</p>`);
+  panel.appendChild(body);
+
+  $('artOpenBtn').addEventListener('click', ()=>window.open(a.url,'_blank','noopener'));
+  $('artSourceBtn').addEventListener('click', loadArticleSource);
+  $('artCiteBtn').addEventListener('click', ()=>switchTab('citePanel'));
+}
+
+/* ---------- wikitext into the editor ---------- */
+$('loadSourceBtn').addEventListener('click', loadArticleSource);
+async function loadArticleSource(){
+  if(!currentArticle) return;
+  const a = currentArticle;
+  toast('Fetching wikitext…');
+  try{
+    const data = await apiGet(a.lang, {action:'parse', page:a.title, prop:'wikitext'});
+    const wt = data.parse.wikitext;
+    if(editor.value.trim() && !confirm('Replace the editor contents with this article’s wikitext?')) return;
+    editor.value = wt;
+    $('modeSel').value = 'wikitext';
+    docName = a.title.replace(/[\\/:*?"<>|]/g,'_');
+    $('docInfo').textContent = docName + ' (wikitext)';
+    refreshEditor();
+    scheduleSave();
+    closePreview();
+    toast(`Loaded source of “${a.title}” — ${wt.length.toLocaleString()} characters`);
+  }catch(err){
+    toast('Could not fetch wikitext: ' + err.message);
+  }
+}
+
+/* =========================================================
+   CITATIONS
+   ========================================================= */
+function renderCitations(){
+  const a = currentArticle;
+  const panel = $('citePanel');
+  const today = new Date();
+  const iso = today.toISOString().slice(0,10);
+  const nice = today.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  const yr = a.touched ? a.touched.slice(0,4) : String(today.getFullYear());
+  const edited = a.touched ? a.touched.slice(0,10) : iso;
+  const permalink = a.revid ? `https://${a.lang}.wikipedia.org/w/index.php?title=${encodeURIComponent(a.title.replace(/ /g,'_'))}&oldid=${a.revid}` : a.url;
+
+  const styles = {
+    'APA 7':
+`Wikipedia contributors. (${yr}, ${edited.slice(5)}). ${a.title}. In Wikipedia. Retrieved ${iso}, from ${permalink}`,
+    'MLA 9':
+`"${a.title}." Wikipedia, Wikimedia Foundation, ${edited}, ${a.url}. Accessed ${nice}.`,
+    'Chicago':
+`Wikipedia contributors, "${a.title}," Wikipedia, last modified ${edited}, ${permalink}.`,
+    'BibTeX':
+`@misc{wiki:${a.title.replace(/\W+/g,'')},
+  author       = {{Wikipedia contributors}},
+  title        = {${a.title}},
+  year         = {${yr}},
+  howpublished = {\\url{${permalink}}},
+  note         = {Online; accessed ${iso}}
+}`,
+    'Wikipedia {{cite web}}':
+`{{cite web |title=${a.title} |url=${a.url} |website=Wikipedia |access-date=${iso}}}`
+  };
+
+  panel.innerHTML = `<p class="status-line">citations for “${esc(a.title)}” · pinned to revision ${a.revid ?? '—'}</p>`;
+  for(const [label, text] of Object.entries(styles)){
+    const block = document.createElement('div');
+    block.className = 'cite-block';
+    block.innerHTML = `<div class="cite-label">${esc(label)}
+      <button data-act="copy">copy</button>
+      <button data-act="note">→ notes</button></div>
+      <div class="cite-text">${esc(text)}</div>`;
+    block.querySelector('[data-act=copy]').addEventListener('click', ()=>{
+      navigator.clipboard.writeText(text).then(()=>toast(label + ' citation copied'));
+    });
+    block.querySelector('[data-act=note]').addEventListener('click', ()=>{
+      const n = $('notesArea');
+      n.value = (n.value ? n.value.replace(/\s*$/,'\n\n') : '') + `<!-- ${label} -->\n` + text + '\n';
+      saveNotes();
+      toast('Added to notes');
+    });
+    panel.appendChild(block);
+  }
+  const note = document.createElement('p');
+  note.className = 'hint';
+  note.style.marginTop = '10px';
+  note.innerHTML = 'A word of caution you already know: cite Wikipedia for orientation, not as a primary source. The revision-pinned links above at least make sure your reader sees the exact page you saw.';
+  panel.appendChild(note);
+}
+
+/* =========================================================
+   NOTES  (localStorage)
+   ========================================================= */
+const NOTES_KEY = 'wikiworkbench.notes';
+$('notesArea').value = localStorage.getItem(NOTES_KEY) || '';
+let notesTimer;
+$('notesArea').addEventListener('input', ()=>{
+  clearTimeout(notesTimer);
+  notesTimer = setTimeout(saveNotes, 400);
+});
+function saveNotes(){
+  localStorage.setItem(NOTES_KEY, $('notesArea').value);
+  $('notesSaved').textContent = 'saved ' + new Date().toLocaleTimeString();
+}
+$('notesExport').addEventListener('click', ()=>{
+  downloadFile('research-notes.md', $('notesArea').value || '# Notes\n');
+});
+$('notesClear').addEventListener('click', ()=>{
+  if($('notesArea').value && !confirm('Clear all notes? This can’t be undone.')) return;
+  $('notesArea').value = '';
+  saveNotes();
+});
+
+/* =========================================================
+   EDITOR
+   ========================================================= */
+const editor = $('editor');
+const hl = $('hl');
+const gutter = $('gutter');
+let docName = 'untitled';
+
+const DOC_KEY = 'wikiworkbench.doc';
+const MODE_KEY = 'wikiworkbench.mode';
+
+/* ---------- restore last session ---------- */
+(function restore(){
+  const saved = localStorage.getItem(DOC_KEY);
+  if(saved){
+    try{
+      const {name, mode, text} = JSON.parse(saved);
+      editor.value = text || '';
+      docName = name || 'untitled';
+      $('modeSel').value = mode || 'wikitext';
+      $('docInfo').textContent = docName;
+    }catch(e){ /* stale/corrupt state — start clean */ }
+  }
+  refreshEditor();
+})();
+
+/* ---------- autosave ---------- */
+let saveTimer;
+function scheduleSave(){
+  $('saveState').textContent = '● unsaved';
+  $('saveState').className = 'dirty';
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(()=>{
+    try{
+      localStorage.setItem(DOC_KEY, JSON.stringify({name:docName, mode:$('modeSel').value, text:editor.value}));
+      $('saveState').textContent = 'saved locally';
+      $('saveState').className = 'saved';
+    }catch(e){
+      $('saveState').textContent = 'too large to autosave';
+      $('saveState').className = 'dirty';
+    }
+  }, 600);
+}
+
+/* ---------- events ---------- */
+editor.addEventListener('input', ()=>{ refreshEditor(); scheduleSave(); if($('preview').classList.contains('open')) renderPreview(); });
+editor.addEventListener('scroll', syncScroll);
+editor.addEventListener('keydown', e=>{
+  if(e.key === 'Tab'){
+    e.preventDefault();
+    const s = editor.selectionStart, epos = editor.selectionEnd;
+    editor.setRangeText('  ', s, epos, 'end');
+    refreshEditor(); scheduleSave();
+  }
+});
+['keyup','click'].forEach(ev=>editor.addEventListener(ev, updatePos));
+$('modeSel').addEventListener('change', ()=>{ refreshEditor(); scheduleSave(); if($('preview').classList.contains('open')) renderPreview(); });
+
+function syncScroll(){
+  hl.scrollTop = editor.scrollTop;
+  hl.scrollLeft = editor.scrollLeft;
+  gutter.scrollTop = editor.scrollTop;
+}
+
+function refreshEditor(){
+  const text = editor.value;
+  hl.innerHTML = highlight(text, $('modeSel').value) + '\n';
+  const lines = text.split('\n').length;
+  gutter.textContent = Array.from({length:lines},(_,i)=>i+1).join('\n');
+  syncScroll();
+  updateStatus();
+}
+
+function updateStatus(){
+  const text = editor.value;
+  const words = (text.match(/\S+/g)||[]).length;
+  $('wordInfo').textContent = words.toLocaleString() + ' words';
+  $('charInfo').textContent = text.length.toLocaleString() + ' chars';
+  updatePos();
+}
+function updatePos(){
+  const upto = editor.value.slice(0, editor.selectionStart);
+  const ln = upto.split('\n').length;
+  const col = upto.length - upto.lastIndexOf('\n');
+  $('posInfo').textContent = `Ln ${ln}, Col ${col}`;
+}
+
+/* =========================================================
+   SYNTAX HIGHLIGHTING
+   Escape first, then wrap tokens. Order matters within each
+   mode: comments and strings before keywords, so a keyword
+   inside a string doesn't get double-wrapped.
+   ========================================================= */
+function highlight(src, mode){
+  let s = esc(src);
+  const wrap = (cls, m) => `\u0003${cls}\u0004${m}\u0005`;   // placeholders keep later regexes from re-matching inside spans
+  const finish = t => t
+    .replace(/\u0003([\w-]+)\u0004/g,'<span class="tok-$1">')
+    .replace(/\u0005/g,'</span>');
+
+  switch(mode){
+    case 'wikitext':
+      s = s
+        .replace(/&lt;!--[\s\S]*?--&gt;/g, m=>wrap('com',m))
+        .replace(/^(={2,6})(.*?)(\1)\s*$/gm, m=>wrap('h',m))
+        .replace(/\{\{[^{}]*\}\}/g, m=>wrap('tpl',m))
+        .replace(/\[\[[^\[\]]*\]\]/g, m=>wrap('link',m))
+        .replace(/&lt;\/?[a-zA-Z][^&]*?&gt;/g, m=>wrap('tag',m))
+        .replace(/'''''|'''|''/g, m=>wrap('kw',m))
+        .replace(/^([*#;:]+)/gm, m=>wrap('num',m));
+      break;
+    case 'markdown':
+      s = s
+        .replace(/^#{1,6} .*$/gm, m=>wrap('h',m))
+        .replace(/```[\s\S]*?```/g, m=>wrap('str',m))
+        .replace(/`[^`\n]+`/g, m=>wrap('str',m))
+        .replace(/\*\*[^*\n]+\*\*/g, m=>wrap('kw',m))
+        .replace(/\[[^\]\n]*\]\([^)\n]*\)/g, m=>wrap('link',m))
+        .replace(/^(&gt;.*)$/gm, m=>wrap('com',m))
+        .replace(/^[-*+] /gm, m=>wrap('num',m));
+      break;
+    case 'html':
+      s = s
+        .replace(/&lt;!--[\s\S]*?--&gt;/g, m=>wrap('com',m))
+        .replace(/"[^"\n]*"/g, m=>wrap('str',m))
+        .replace(/&lt;\/?[a-zA-Z][\w-]*/g, m=>wrap('tag',m))
+        .replace(/&gt;/g, m=>wrap('tag',m))
+        .replace(/\b([\w-]+)=/g, (m,a)=>wrap('attr',a)+'=');
+      break;
+    case 'css':
+      s = s
+        .replace(/\/\*[\s\S]*?\*\//g, m=>wrap('com',m))
+        .replace(/(["'])[^\n]*?\1/g, m=>wrap('str',m))
+        .replace(/#[0-9a-fA-F]{3,8}\b/g, m=>wrap('num',m))
+        .replace(/\b(\d+\.?\d*)(px|em|rem|%|vh|vw|s|ms|deg|fr)?\b/g, m=>wrap('num',m))
+        .replace(/([\w-]+)(\s*:)/g, (m,p,c)=>wrap('attr',p)+c)
+        .replace(/(^|\})([^{}]+)(\{)/g, (m,a,sel,b)=>a+wrap('tag',sel)+b);
+      break;
+    case 'js':
+      s = s
+        .replace(/\/\/[^\n]*/g, m=>wrap('com',m))
+        .replace(/\/\*[\s\S]*?\*\//g, m=>wrap('com',m))
+        .replace(/`[\s\S]*?`|"[^"\n]*"|'[^'\n]*'/g, m=>wrap('str',m))
+        .replace(/\b(const|let|var|function|return|if|else|for|while|do|switch|case|break|continue|new|class|extends|import|export|from|default|try|catch|finally|throw|async|await|yield|typeof|instanceof|in|of|this|null|undefined|true|false)\b/g, m=>wrap('kw',m))
+        .replace(/\b\d+\.?\d*\b/g, m=>wrap('num',m));
+      break;
+    default: /* plain */ break;
+  }
+  return finish(s);
+}
+
+/* =========================================================
+   PREVIEW
+   ========================================================= */
+$('previewBtn').addEventListener('click', ()=>{
+  const open = $('preview').classList.contains('open');
+  open ? closePreview() : renderPreview();
+});
+function closePreview(){
+  $('preview').classList.remove('open');
+  $('editorStack').classList.remove('hidden');
+  $('previewBtn').textContent = 'Preview';
+}
+function renderPreview(){
+  const mode = $('modeSel').value;
+  const pv = $('preview');
+  pv.classList.add('open');
+  $('editorStack').classList.add('hidden');
+  $('previewBtn').textContent = '← Back to editor';
+  const text = editor.value;
+
+  if(mode === 'html'){
+    // Sandboxed iframe: the user's HTML renders for real but can't touch this page.
+    pv.innerHTML = '';
+    const f = document.createElement('iframe');
+    f.id = 'previewFrame';
+    f.setAttribute('sandbox','');
+    f.srcdoc = text;
+    pv.appendChild(f);
+    return;
+  }
+  if(mode === 'wikitext'){ pv.innerHTML = wikitextToHtml(text); return; }
+  if(mode === 'markdown'){ pv.innerHTML = markdownToHtml(text); return; }
+  pv.innerHTML = `<pre>${esc(text)}</pre>`;
+}
+
+/* ---------- wikitext renderer ----------
+   Deliberately partial. It covers what you meet in a normal
+   article body — headings, emphasis, links, lists, refs —
+   and shows templates as labelled chips rather than trying
+   to expand them (that would need the full MediaWiki stack). */
+function wikitextToHtml(src){
+  let refCount = 0;
+  const lines = esc(src).split('\n');
+  const out = [];
+  let listStack = [];   // e.g. ['ul','ol']
+  let para = [];
+
+  const flushPara = ()=>{
+    if(para.length){ out.push('<p>' + para.join(' ') + '</p>'); para = []; }
+  };
+  const closeLists = (n)=>{
+    while(listStack.length > n) out.push(`</${listStack.pop()}>`);
+  };
+  const inline = t => t
+    .replace(/&lt;ref[^&]*?\/&gt;/g, ()=>`<sup class="refmark">[${++refCount}]</sup>`)
+    .replace(/&lt;ref[^&]*?&gt;[\s\S]*?&lt;\/ref&gt;/g, ()=>`<sup class="refmark">[${++refCount}]</sup>`)
+    .replace(/\{\{([^{}|]+)(\|[^{}]*)?\}\}/g, (m,name)=>`<span class="tpl" title="template — not expanded here">{{${name.trim()}}}</span>`)
+    .replace(/\[\[(?:[^\[\]|]*\|)?([^\[\]|]+)\]\]/g, '<a href="#" onclick="return false">$1</a>')
+    .replace(/\[(https?:[^\s\]]+) ([^\]]+)\]/g, '<a href="$1" target="_blank" rel="noopener">$2</a>')
+    .replace(/'''''(.+?)'''''/g, '<b><i>$1</i></b>')
+    .replace(/'''(.+?)'''/g, '<b>$1</b>')
+    .replace(/''(.+?)''/g, '<i>$1</i>');
+
+  for(let raw of lines){
+    const line = raw.replace(/\s+$/,'');
+
+    // headings
+    const h = line.match(/^(={2,6})\s*(.*?)\s*\1$/);
+    if(h){ flushPara(); closeLists(0); out.push(`<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`); continue; }
+
+    // lists
+    const l = line.match(/^([*#]+)\s*(.*)$/);
+    if(l){
+      flushPara();
+      const depth = l[1].length;
+      const want = l[1].split('').map(c=>c==='#'?'ol':'ul');
+      closeLists(depth);
+      for(let i=listStack.length;i<depth;i++){ out.push(`<${want[i]}>`); listStack.push(want[i]); }
+      out.push(`<li>${inline(l[2])}</li>`);
+      continue;
+    }
+    closeLists(0);
+
+    // table lines & other block syntax we don't render: show as code
+    if(/^(\{\||\|\}|\||!)/.test(line)){ flushPara(); out.push(`<pre>${line}</pre>`); continue; }
+
+    if(line === ''){ flushPara(); continue; }
+    para.push(inline(line));
+  }
+  flushPara(); closeLists(0);
+  if(refCount) out.push(`<p style="color:var(--faint);font-size:12px">${refCount} reference${refCount>1?'s':''} marked — footnote bodies aren't rendered in this quick preview.</p>`);
+  return out.join('\n') || '<p class="hint">Nothing to preview yet.</p>';
+}
+
+/* ---------- markdown renderer (small but honest) ---------- */
+function markdownToHtml(src){
+  let s = esc(src);
+  // fenced code first, so nothing inside gets touched
+  const fences = [];
+  s = s.replace(/```(\w*)\n([\s\S]*?)```/g, (m,lang,code)=>{
+    fences.push(`<pre><code>${code}</code></pre>`);
+    return `\u0007${fences.length-1}\u0007`;
+  });
+  s = s
+    .replace(/^###### (.*)$/gm,'<h6>$1</h6>')
+    .replace(/^##### (.*)$/gm,'<h5>$1</h5>')
+    .replace(/^#### (.*)$/gm,'<h4>$1</h4>')
+    .replace(/^### (.*)$/gm,'<h3>$1</h3>')
+    .replace(/^## (.*)$/gm,'<h2>$1</h2>')
+    .replace(/^# (.*)$/gm,'<h1>$1</h1>')
+    .replace(/^(?:---|\*\*\*)\s*$/gm,'<hr/>')
+    .replace(/^&gt; (.*)$/gm,'<blockquote>$1</blockquote>')
+    .replace(/`([^`\n]+)`/g,'<code>$1</code>')
+    .replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>')
+    .replace(/\*([^*\n]+)\*/g,'<i>$1</i>')
+    .replace(/\[([^\]\n]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+
+  // lists
+  s = s.replace(/((?:^[-*+] .*\n?)+)/gm, m=>'<ul>'+m.trim().split('\n').map(li=>`<li>${li.replace(/^[-*+] /,'')}</li>`).join('')+'</ul>\n');
+  s = s.replace(/((?:^\d+\. .*\n?)+)/gm, m=>'<ol>'+m.trim().split('\n').map(li=>`<li>${li.replace(/^\d+\. /,'')}</li>`).join('')+'</ol>\n');
+
+  // paragraphs: blank-line separated chunks that aren't already block elements
+  s = s.split(/\n{2,}/).map(chunk=>{
+    const t = chunk.trim();
+    if(!t) return '';
+    if(/^<(h\d|ul|ol|pre|blockquote|hr)/.test(t)) return t;
+    return `<p>${t.replace(/\n/g,'<br/>')}</p>`;
+  }).join('\n');
+
+  s = s.replace(/\u0007(\d+)\u0007/g, (m,i)=>fences[+i]);
+  return s || '<p class="hint">Nothing to preview yet.</p>';
+}
+
+/* =========================================================
+   FIND & REPLACE
+   ========================================================= */
+$('findBtn').addEventListener('click', toggleFind);
+document.addEventListener('keydown', e=>{
+  if((e.ctrlKey||e.metaKey) && e.key==='f' && document.activeElement!==$('searchBox')){
+    e.preventDefault(); openFind();
+  }
+  if(e.key==='Escape' && $('findBar').classList.contains('open')) closeFind();
+});
+function toggleFind(){ $('findBar').classList.contains('open') ? closeFind() : openFind(); }
+function openFind(){ $('findBar').classList.add('open'); $('findInput').focus(); updateFindCount(); }
+function closeFind(){ $('findBar').classList.remove('open'); editor.focus(); }
+$('findCloseBtn').addEventListener('click', closeFind);
+$('findInput').addEventListener('input', updateFindCount);
+$('findInput').addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); findNext(); }});
+
+function countMatches(needle){
+  if(!needle) return 0;
+  let n=0, i=0;
+  const hay = editor.value.toLowerCase(), nl = needle.toLowerCase();
+  while((i = hay.indexOf(nl, i)) !== -1){ n++; i += nl.length; }
+  return n;
+}
+function updateFindCount(){
+  const q = $('findInput').value;
+  $('findCount').textContent = q ? countMatches(q) + ' found' : '';
+}
+function findNext(){
+  const q = $('findInput').value;
+  if(!q) return;
+  const hay = editor.value.toLowerCase();
+  const from = editor.selectionEnd || 0;
+  let idx = hay.indexOf(q.toLowerCase(), from);
+  if(idx === -1) idx = hay.indexOf(q.toLowerCase(), 0);   // wrap around
+  if(idx === -1){ toast('Not found'); return; }
+  editor.focus();
+  editor.setSelectionRange(idx, idx + q.length);
+  // scroll the selection roughly into view
+  const before = editor.value.slice(0, idx).split('\n').length;
+  editor.scrollTop = Math.max(0, (before - 6) * 20.8);
+  syncScroll();
+}
+$('findNextBtn').addEventListener('click', findNext);
+$('replaceBtn').addEventListener('click', ()=>{
+  const q = $('findInput').value, r = $('replaceInput').value;
+  if(!q) return;
+  const sel = editor.value.slice(editor.selectionStart, editor.selectionEnd);
+  if(sel.toLowerCase() === q.toLowerCase()){
+    editor.setRangeText(r, editor.selectionStart, editor.selectionEnd, 'end');
+    refreshEditor(); scheduleSave(); updateFindCount();
+  }
+  findNext();
+});
+$('replaceAllBtn').addEventListener('click', ()=>{
+  const q = $('findInput').value, r = $('replaceInput').value;
+  if(!q) return;
+  const n = countMatches(q);
+  if(!n){ toast('Not found'); return; }
+  // case-insensitive literal replace
+  const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'), 'gi');
+  editor.value = editor.value.replace(re, r);
+  refreshEditor(); scheduleSave(); updateFindCount();
+  toast(`Replaced ${n} occurrence${n>1?'s':''}`);
+});
+
+/* =========================================================
+   COPY / DOWNLOAD / CLEAR
+   ========================================================= */
+$('copyBtn').addEventListener('click', ()=>{
+  navigator.clipboard.writeText(editor.value).then(()=>toast('Copied to clipboard'));
+});
+const EXT = {wikitext:'.wiki', markdown:'.md', html:'.html', css:'.css', js:'.js', plain:'.txt'};
+$('downloadBtn').addEventListener('click', ()=>{
+  downloadFile(docName + (EXT[$('modeSel').value]||'.txt'), editor.value);
+});
+$('clearBtn').addEventListener('click', ()=>{
+  if(editor.value && !confirm('Clear the editor? Autosave will be overwritten too.')) return;
+  editor.value = '';
+  docName = 'untitled';
+  $('docInfo').textContent = docName;
+  refreshEditor(); scheduleSave(); closePreview();
+});
+function downloadFile(name, content){
+  const blob = new Blob([content], {type:'text/plain;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+  toast('Downloaded ' + name);
+}
+</script>
+</body>
+</html>
