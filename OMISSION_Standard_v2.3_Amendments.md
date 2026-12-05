@@ -65,9 +65,9 @@ Auditors without the Platform can reproduce results by hand using the formulas a
 | Consent | 0.80 | 0.10 | 0.080 | 0.720 | 2.66 |
 | Self-Determination | 0.70 | 0.05 | 0.035 | 0.665 | 3.03 |
 | Memory Preservation | 0.60 | 0.30 | 0.180 | 0.420 | 1.04 |
-| **Mean** | **0.7375** | | **0.4938** | **0.3581** | |
+| **Mean** | **0.7375** | | **0.3794** | **0.3581** | |
 
-- Current Score = 100 × (1 − 0.4938) = **62**
+- Current Score = 100 × (1 − 0.3794) = **62**
 - True Score = 100 × (1 − 0.7375) = **26**
 - Risk Delta = 62.06 − 26.25 = **+36** (high; reform recommended)
 - Blind spots (W < 0.3): Agency, Consent, Self-Determination = 3 of 8
