@@ -321,9 +321,9 @@ footer a:hover{color:var(--muted);}
 
   <div class="formula">
     <span class="fl">The measurement model</span>
-    Current Score &nbsp;= 100 × avg(1 − H×(1−W)) &nbsp;<span class="fc">// as the framework sees itself</span><br>
+    Current Score &nbsp;= 100 × avg(1 − W×H) &nbsp;&nbsp;&nbsp;&nbsp;<span class="fc">// higher = more harm is hidden</span><br>
     True Score &nbsp;&nbsp;&nbsp;&nbsp;= 100 × avg(1 − H) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="fc">// if every domain were fully visible</span><br>
-    Risk Delta &nbsp;&nbsp;&nbsp;&nbsp;= True Score − Current Score &nbsp;&nbsp;&nbsp;<span class="fc">// what is being hidden</span><br>
+    Risk Delta &nbsp;&nbsp;&nbsp;&nbsp;= Current Score − True Score &nbsp;&nbsp;&nbsp;<span class="fc">// what is being hidden</span><br>
     ORI &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= H × −log₂(W) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="fc">// per-domain omission severity</span>
   </div>
 

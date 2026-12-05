@@ -1,4 +1,4 @@
-# OMISSION Platform 2.2.1
+# OMISSION Platform 2.2.1 · Standard v2.3
 
 **Live demo → [Run it now](https://sbouel72.github.io/omission-platform/index.html)**
 
@@ -26,9 +26,12 @@ The **OMISSION Standard** is the theoretical and operational backbone of this Pl
 
 | Version | Status | Document |
 | :--- | :--- | :--- |
-| **v2.2.1** | ✅ **Current active standard** | [OMISSION_Standard_v2.2.1.pdf](./OMISSION_Standard_v2.2.1.pdf) |
+| **v2.3** | ✅ **Current active standard** (amendment text; consolidated PDF to follow) | [OMISSION_Standard_v2.3_Amendments.md](./OMISSION_Standard_v2.3_Amendments.md) |
+| v2.2.1 | Superseded in §2.3–2.5 and §4.4 by v2.3 | [OMISSION_Standard_v2.2.1.pdf](./OMISSION_Standard_v2.2.1.pdf) |
 | v2.2 | Superseded | [OMISSION_Standard_v2.2.pdf](./OMISSION_Standard_v2.2.pdf) |
 | v2.1 | Superseded | [OMISSION_Standard_v2.1.pdf](./OMISSION_Standard_v2.1.pdf) |
+
+**v2.3:** aligns the Standard's scoring text with the Platform's implemented formulas. No Platform scoring code changed, so published scores (UNCRC, World Report, Observatory) are unaffected. See the amendments file.
 
 **v2.2.1 patch notes:** Aggregate weighting formula made explicit for non-Platform auditors. Platform sync protocol now names the responsible maintainer and notification mechanism.
 
@@ -65,20 +68,20 @@ Rate each of the 8 domains yourself:
 
   | Output | What it means |
   | :--- | :--- |
-  | **Visibility Deficit (H)** | Harm potential per domain — what the institution is not disclosing or not seeing (0–1) |
-  | **Disclosure Score (W)** | How well the institution makes risks visible to decision-makers (0.01–1) |
-  | **Omission Risk Index** | H × (1−W) — risk hiding in blind spots per domain |
-  | **Current Score** | Governance health as perceived by decision-makers (0–100) |
-  | **True Score** | Governance health based on actual harm potential (0–100) |
-  | **Risk Delta** | Gap between Current and True Score |
+  | **Harm potential (H)** | How badly the domain could harm the people it governs if it fails (0–1). The Standard calls this the *Visibility Deficit* score. |
+  | **Visibility (W)** | How well the framework makes the domain's risks visible to decision-makers (0.01–1). The Standard calls this the *Disclosure Score*. |
+  | **Omission Risk Index (ORI)** | Per domain: H × −log₂(W). ORI > 1.5 = harmful and structurally invisible; ORI > 3.0 = effectively erased. |
+  | **Current Score** | 100 × mean(W×H). **Higher means more harm is being concealed**, not better governance. |
+  | **True Score** | 100 × mean(H). The score if every domain were fully visible (W = 1). |
+  | **Risk Delta** | Current − True = 100 × mean(H×(1−W)). The share of harm potential the framework cannot see. |
 
-  **Aggregate Score formula:**
+  **Aggregation:** unweighted mean across the eight domains. A domain with H = 0 counts as a domain with no harm; it is not excluded.
 
-  ```
-  Aggregate Score = Σ(Domain_Score_d × H_d) / Σ(H_d)
+  **Reading the Current Score:** it grades the *system*, not the people it governs. It is deliberately inverted relative to a "health score". Compare it with the True Score, and use the Risk Delta as the verdict.
 
-  Where: Domain_Score_d = 100 − (H_d × (1 − W_d) × 100)
-  ```
+  **Equivalent form:** with H̄ = mean(H) and R = Σ(W×H)/Σ(H), True = 100(1−H̄), Current = 100 − (100−True)×R, and Delta = (100−True)(1−R).
+
+  Worked example (UNCRC): see [OMISSION_Standard_v2.3_Amendments.md](./OMISSION_Standard_v2.3_Amendments.md).
 
   ---
 
