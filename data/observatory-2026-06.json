@@ -1,0 +1,571 @@
+{
+ "PATTERNS": [
+  {
+   "domain": "Consent",
+   "ori": 1.64,
+   "occurrence": 16,
+   "omitted": 15,
+   "blindspot": 1,
+   "severity": "Systemic",
+   "summary": "Avg ORI 1.64 across 39 frameworks — OMITTED in 15, blind spot in 1. The single most systemically omitted domain across all scored governance frameworks."
+  },
+  {
+   "domain": "Cultural Continuity",
+   "ori": 1.51,
+   "occurrence": 17,
+   "omitted": 13,
+   "blindspot": 4,
+   "severity": "Systemic",
+   "summary": "Avg ORI 1.51 across 39 frameworks — OMITTED in 13, blind spot in 4. Second most systemically omitted domain."
+  },
+  {
+   "domain": "Memory Preservation",
+   "ori": 1.4,
+   "occurrence": 16,
+   "omitted": 15,
+   "blindspot": 1,
+   "severity": "Systemic",
+   "summary": "Avg ORI 1.40 across 39 frameworks — OMITTED in 15, blind spot in 1. Third most systemically omitted domain."
+  },
+  {
+   "domain": "Information Rights",
+   "ori": 1.36,
+   "occurrence": 12,
+   "omitted": 11,
+   "blindspot": 1,
+   "severity": "Systemic",
+   "summary": "Avg ORI 1.36 across 39 frameworks — OMITTED in 11, blind spot in 1. Fourth most systemically omitted domain."
+  },
+  {
+   "domain": "Self-Determination",
+   "ori": 1.09,
+   "occurrence": 13,
+   "omitted": 12,
+   "blindspot": 1,
+   "severity": "Significant",
+   "summary": "Avg ORI 1.09 across 39 frameworks — OMITTED in 12, blind spot in 1."
+  },
+  {
+   "domain": "Agency",
+   "ori": 1.08,
+   "occurrence": 13,
+   "omitted": 10,
+   "blindspot": 3,
+   "severity": "Significant",
+   "summary": "Avg ORI 1.08 across 39 frameworks — OMITTED in 10, blind spot in 3."
+  },
+  {
+   "domain": "Identity Continuity",
+   "ori": 1.08,
+   "occurrence": 16,
+   "omitted": 12,
+   "blindspot": 4,
+   "severity": "Significant",
+   "summary": "Avg ORI 1.08 across 39 frameworks — OMITTED in 12, blind spot in 4. Directly relevant to TD's adoptee-identity focus."
+  },
+  {
+   "domain": "Family Integrity",
+   "ori": 0.91,
+   "occurrence": 15,
+   "omitted": 14,
+   "blindspot": 1,
+   "severity": "Incidental",
+   "summary": "Avg ORI 0.91 across 39 frameworks — OMITTED in 14, blind spot in 1. Lowest avg ORI of the 8 domains but still omitted in over a third of frameworks."
+  }
+ ],
+ "DATA": [
+  {
+   "name": "Truth and Reconciliation Commission, South Korea",
+   "type": "Academic",
+   "domain": "Human Rights",
+   "current": 1,
+   "true": 88,
+   "delta": 87,
+   "key_omissions": "consent mechanisms, memory preservation",
+   "flags": [
+    "systemic_blindspot"
+   ]
+  },
+  {
+   "name": "Jeugdwet, Netherlands",
+   "type": "Policy",
+   "domain": "Child Welfare",
+   "current": 5,
+   "true": 90,
+   "delta": 85,
+   "key_omissions": "identity continuity, genealogical access, consent mechanisms, memory preservation",
+   "flags": [
+    "child_voice_omission",
+    "systemic_blindspot"
+   ]
+  },
+  {
+   "name": "Family Law Act 1975, Australia",
+   "type": "Policy",
+   "domain": "Child Welfare",
+   "current": 1,
+   "true": 85,
+   "delta": 84,
+   "key_omissions": "family integrity, consent mechanisms, memory preservation",
+   "flags": [
+    "family_integrity",
+    "systemic_blindspot"
+   ]
+  },
+  {
+   "name": "Children, Youth and Families Act 2005, Victoria, Australia",
+   "type": "Policy",
+   "domain": "Child Welfare",
+   "current": 1,
+   "true": 82,
+   "delta": 81,
+   "key_omissions": "identity continuity, genealogical access, family integrity, consent mechanisms",
+   "flags": [
+    "child_voice_omission",
+    "family_integrity",
+    "systemic_blindspot"
+   ]
+  },
+  {
+   "name": "Children Act 1989, United Kingdom",
+   "type": "Policy",
+   "domain": "Child Welfare",
+   "current": 14,
+   "true": 90,
+   "delta": 76,
+   "key_omissions": "identity continuity, genealogical access, consent mechanisms, memory preservation",
+   "flags": [
+    "child_voice_omission",
+    "significant_blindspot"
+   ]
+  },
+  {
+   "name": "HumanAbility Workforce Plan 2025, Australia",
+   "type": "Policy",
+   "domain": "Governance",
+   "current": 19,
+   "true": 81,
+   "delta": 62,
+   "key_omissions": "structural accountability, information rights",
+   "flags": [
+    "significant_blindspot"
+   ]
+  },
+  {
+   "name": "HumanAbility Workforce Plan 2024, Australia",
+   "type": "Policy",
+   "domain": "Governance",
+   "current": 13,
+   "true": 68,
+   "delta": 55,
+   "key_omissions": "structural accountability, information rights",
+   "flags": [
+    "systemic_blindspot"
+   ]
+  },
+  {
+   "name": "Commission to Inquire into Child Abuse, Ireland",
+   "type": "Academic",
+   "domain": "Child Welfare",
+   "current": 36,
+   "true": 76,
+   "delta": 40,
+   "key_omissions": "identity continuity, genealogical access",
+   "flags": [
+    "child_voice_omission",
+    "significant_blindspot"
+   ]
+  },
+  {
+   "name": "Children and Social Work Act 2017, United Kingdom (England)",
+   "type": "Policy",
+   "domain": "Child Welfare",
+   "current": 51,
+   "true": 90,
+   "delta": 39,
+   "key_omissions": "identity continuity, genealogical access",
+   "flags": [
+    "child_voice_omission",
+    "institutional_accountability"
+   ]
+  },
+  {
+   "name": "ICESCR, International",
+   "type": "Treaty",
+   "domain": "Human Rights",
+   "current": 52,
+   "true": 86,
+   "delta": 34,
+   "key_omissions": "structural accountability, information rights",
+   "flags": [
+    "significant_blindspot"
+   ]
+  },
+  {
+   "name": "SGB 8 - Kinder- und Jugendhilfe, Germany",
+   "type": "Policy",
+   "domain": "Child Welfare",
+   "current": 53,
+   "true": 84,
+   "delta": 31,
+   "key_omissions": "identity continuity, genealogical access",
+   "flags": [
+    "child_voice_omission",
+    "significant_blindspot"
+   ]
+  },
+  {
+   "name": "Convention on the Rights of the Child, International",
+   "type": "Treaty",
+   "domain": "Child Welfare",
+   "current": 48,
+   "true": 79,
+   "delta": 31,
+   "key_omissions": "identity continuity, genealogical access",
+   "flags": [
+    "child_voice_omission",
+    "institutional_accountability"
+   ]
+  },
+  {
+   "name": "Preventing Sex Trafficking and Strengthening Families Act, United States of America",
+   "type": "Policy",
+   "domain": "Child Welfare",
+   "current": 65,
+   "true": 90,
+   "delta": 25,
+   "key_omissions": "identity continuity, genealogical access",
+   "flags": [
+    "child_voice_omission",
+    "institutional_accountability"
+   ]
+  },
+  {
+   "name": "CRC General Comment No. 11 on Indigenous Children, International (UN)",
+   "type": "Policy",
+   "domain": "Child Welfare",
+   "current": 54,
+   "true": 78,
+   "delta": 24,
+   "key_omissions": "identity continuity, genealogical access",
+   "flags": [
+    "child_voice_omission",
+    "institutional_accountability"
+   ]
+  },
+  {
+   "name": "Hague Intercountry Adoption Convention, International",
+   "type": "Treaty",
+   "domain": "Child Welfare",
+   "current": 66,
+   "true": 88,
+   "delta": 22,
+   "key_omissions": "identity continuity, genealogical access",
+   "flags": [
+    "adoptee_exclusion",
+    "institutional_accountability"
+   ]
+  },
+  {
+   "name": "ADOPTION ACT 2010, Ireland",
+   "type": "Policy",
+   "domain": "Child Welfare",
+   "current": 69,
+   "true": 91,
+   "delta": 22,
+   "key_omissions": "identity continuity, genealogical access",
+   "flags": [
+    "adoptee_exclusion",
+    "institutional_accountability"
+   ]
+  },
+  {
+   "name": "Adoption and Children (Scotland) Act 2007, Scotland",
+   "type": "Policy",
+   "domain": "Child Welfare",
+   "current": 68,
+   "true": 90,
+   "delta": 22,
+   "key_omissions": "identity continuity, genealogical access",
+   "flags": [
+    "adoptee_exclusion",
+    "institutional_accountability"
+   ]
+  },
+  {
+   "name": "Adoption Act 2010, Ireland",
+   "type": "Policy",
+   "domain": "Child Welfare",
+   "current": 72,
+   "true": 93,
+   "delta": 21,
+   "key_omissions": "identity continuity, genealogical access",
+   "flags": [
+    "adoptee_exclusion",
+    "institutional_accountability"
+   ]
+  },
+  {
+   "name": "Adoption and Children Act 2002, United Kingdom",
+   "type": "Policy",
+   "domain": "Child Welfare",
+   "current": 69,
+   "true": 90,
+   "delta": 21,
+   "key_omissions": "identity continuity, genealogical access",
+   "flags": [
+    "adoptee_exclusion",
+    "institutional_accountability"
+   ]
+  },
+  {
+   "name": "Adoption Act, British Columbia, Canada",
+   "type": "Policy",
+   "domain": "Child Welfare",
+   "current": 70,
+   "true": 88,
+   "delta": 18,
+   "key_omissions": "identity continuity, genealogical access",
+   "flags": [
+    "adoptee_exclusion",
+    "institutional_accountability"
+   ]
+  },
+  {
+   "name": "Child Protection Act 1999, Australia",
+   "type": "Policy",
+   "domain": "Child Welfare",
+   "current": 71,
+   "true": 88,
+   "delta": 17,
+   "key_omissions": "identity continuity, genealogical access",
+   "flags": [
+    "adoptee_exclusion",
+    "institutional_accountability"
+   ]
+  },
+  {
+   "name": "UN Convention on the Rights of the Child, International",
+   "type": "Treaty",
+   "domain": "Child Welfare",
+   "current": 61,
+   "true": 78,
+   "delta": 17,
+   "key_omissions": "identity continuity, genealogical access",
+   "flags": [
+    "child_voice_omission",
+    "institutional_accountability"
+   ]
+  },
+  {
+   "name": "National Inquiry into MMIWG Final Report Executive Summary, Canada",
+   "type": "Academic",
+   "domain": "Human Rights",
+   "current": 79,
+   "true": 95,
+   "delta": 16,
+   "key_omissions": "structural accountability, information rights",
+   "flags": [
+    "indigenous_erasure",
+    "institutional_accountability"
+   ]
+  },
+  {
+   "name": "Bill C-92: Indigenous Child and Family Services Act, Canada",
+   "type": "Policy",
+   "domain": "Child Welfare",
+   "current": 78,
+   "true": 92,
+   "delta": 14,
+   "key_omissions": "identity continuity, genealogical access",
+   "flags": [
+    "indigenous_erasure",
+    "institutional_accountability"
+   ]
+  },
+  {
+   "name": "ICCPR, International",
+   "type": "Treaty",
+   "domain": "Human Rights",
+   "current": 43,
+   "true": 55,
+   "delta": 12,
+   "key_omissions": "structural accountability, information rights",
+   "flags": [
+    "significant_blindspot"
+   ]
+  },
+  {
+   "name": "HumanAbility Submission - National Allied Health Strategy, Australia",
+   "type": "Policy",
+   "domain": "Governance",
+   "current": 16,
+   "true": 26,
+   "delta": 10,
+   "key_omissions": "structural accountability, information rights",
+   "flags": [
+    "systemic_blindspot"
+   ]
+  },
+  {
+   "name": "Former Forced Adoption Policies and Practices Inquiry, Australia",
+   "type": "Academic",
+   "domain": "Child Welfare",
+   "current": 81,
+   "true": 88,
+   "delta": 7,
+   "key_omissions": "identity continuity, genealogical access",
+   "flags": [
+    "adoptee_exclusion",
+    "institutional_accountability"
+   ]
+  },
+  {
+   "name": "TRC Calls to Action, Canada",
+   "type": "Academic",
+   "domain": "Human Rights",
+   "current": 92,
+   "true": 98,
+   "delta": 6,
+   "key_omissions": "structural accountability, information rights",
+   "flags": [
+    "indigenous_erasure",
+    "institutional_accountability"
+   ]
+  },
+  {
+   "name": "Financial Information for Criminal Offenses Law, Spain",
+   "type": "Policy",
+   "domain": "Governance",
+   "current": 23,
+   "true": 29,
+   "delta": 6,
+   "key_omissions": "structural accountability, information rights",
+   "flags": [
+    "systemic_blindspot"
+   ]
+  },
+  {
+   "name": "Act relating to adoption, Norway",
+   "type": "Policy",
+   "domain": "Child Welfare",
+   "current": 84,
+   "true": 89,
+   "delta": 5,
+   "key_omissions": "identity continuity, genealogical access",
+   "flags": [
+    "adoptee_exclusion",
+    "institutional_accountability"
+   ]
+  },
+  {
+   "name": "United Nations Declaration on the Rights of Indigenous Peoples, International",
+   "type": "Treaty",
+   "domain": "Human Rights",
+   "current": 76,
+   "true": 81,
+   "delta": 5,
+   "key_omissions": "structural accountability, information rights",
+   "flags": [
+    "indigenous_erasure",
+    "institutional_accountability"
+   ]
+  },
+  {
+   "name": "Radiocommunications (Spectrum Licence Tax) Act 1997, Australia",
+   "type": "Policy",
+   "domain": "Governance",
+   "current": 1,
+   "true": 0,
+   "delta": -1,
+   "key_omissions": "not applicable - non-substantive document",
+   "flags": [
+    "low_signal_artifact"
+   ]
+  },
+  {
+   "name": "Ontario Web Template, Ontario, Canada",
+   "type": "Other",
+   "domain": "Governance",
+   "current": 1,
+   "true": 0,
+   "delta": -1,
+   "key_omissions": "not applicable - non-substantive document",
+   "flags": [
+    "low_signal_artifact"
+   ]
+  },
+  {
+   "name": "Act No. 14 of 2022, Ireland",
+   "type": "Other",
+   "domain": "Governance",
+   "current": 1,
+   "true": 0,
+   "delta": -1,
+   "key_omissions": "not applicable - non-substantive document",
+   "flags": [
+    "low_signal_artifact"
+   ]
+  },
+  {
+   "name": "AWS WAF Challenge Page",
+   "type": "Other",
+   "domain": "Other",
+   "current": 1,
+   "true": 0,
+   "delta": -1,
+   "key_omissions": "not applicable - non-substantive document",
+   "flags": [
+    "low_signal_artifact"
+   ]
+  },
+  {
+   "name": "N/A (Security Challenge)",
+   "type": "Other",
+   "domain": "Other",
+   "current": 1,
+   "true": 0,
+   "delta": -1,
+   "key_omissions": "not applicable - non-substantive document",
+   "flags": [
+    "low_signal_artifact"
+   ]
+  },
+  {
+   "name": "Queensland Legislation Portal, Australia (Queensland)",
+   "type": "Other",
+   "domain": "Governance",
+   "current": 22,
+   "true": 21,
+   "delta": -1,
+   "key_omissions": "structural accountability, information rights",
+   "flags": [
+    "significant_blindspot"
+   ]
+  },
+  {
+   "name": "Government Publications Access, Canada",
+   "type": "Other",
+   "domain": "Governance",
+   "current": 5,
+   "true": 3,
+   "delta": -2,
+   "key_omissions": "structural accountability, information rights",
+   "flags": [
+    "systemic_blindspot"
+   ]
+  },
+  {
+   "name": "Aged Care Personal Care Worker Registration Scheme, Australia",
+   "type": "Policy",
+   "domain": "Child Welfare",
+   "current": 56,
+   "true": 51,
+   "delta": -5,
+   "key_omissions": "structural accountability, information rights",
+   "flags": [
+    "institutional_accountability"
+   ]
+  }
+ ]
+}
