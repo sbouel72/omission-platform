@@ -31,7 +31,7 @@ The **OMISSION Standard** is the theoretical and operational backbone of this Pl
 | v2.2 | Superseded | [OMISSION_Standard_v2.2.pdf](./OMISSION_Standard_v2.2.pdf) |
 | v2.1 | Superseded | [OMISSION_Standard_v2.1.pdf](./OMISSION_Standard_v2.1.pdf) |
 
-**v2.3:** aligns the Standard's scoring text with the Platform's implemented formulas. No Platform scoring code changed, so published scores (UNCRC, World Report, Observatory) are unaffected. See the amendments file.
+**v2.3:** aligns the Standard's scoring text with the Platform's implemented formulas. No Platform scoring code changed; the landing-page UNCRC example reproduces exactly. The World Report's Current and True columns use an older convention (see the amendments file) and are pending recomputation. See the amendments file.
 
 **v2.2.1 patch notes:** Aggregate weighting formula made explicit for non-Platform auditors. Platform sync protocol now names the responsible maintainer and notification mechanism.
 

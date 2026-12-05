@@ -13,7 +13,9 @@ A review of the Standard against the Platform found the two diverged on formula 
 3. **Aggregation.** v2.2.1 specified an H-weighted mean of Domain Scores. The Platform uses unweighted means of W×H and of H.
 4. **Zero-harm domains.** v2.2.1 excluded H = 0 domains. The Platform includes them.
 
-Resolution: **the Platform's implementation is the reference.** Published results (UNCRC sample, World Report 2026, Pattern Observatory) were computed with it and remain valid.
+Resolution: **the Platform's implementation is the reference.** The UNCRC sample on the landing page (62 / 26 / +36) reproduces exactly from it.
+
+**Caveat on the World Report 2026 data.** The World Report's Current and True columns follow a different convention from the Platform code: True is approximately 100 × mean(H) and Current is approximately 100 × mean(W×H), so both read as harm quantities and the Delta shows as negative. They are not on the v2.3 scale. True reproduces from the listed domain values; Current does so for only 6 of 31 frameworks (deviations up to 11 points). The Risk Delta and the per-domain ORI values are the comparable quantities. Until the World Report is recomputed, treat its Current and True columns as v2.2.1-era figures, not v2.3 scores. See the validation findings in the project notes.
 
 ## §2.3 Scoring outputs (replacement)
 
