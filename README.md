@@ -1,4 +1,4 @@
-# OMISSION Platform 2.2.1 · Standard v2.3
+# OMISSION Platform 2.3 · Standard v2.3
 
 **Live demo → [Run it now](https://sbouel72.github.io/omission-platform/index.html)**
 
@@ -31,7 +31,7 @@ The **OMISSION Standard** is the theoretical and operational backbone of this Pl
 | v2.2 | Superseded | [OMISSION_Standard_v2.2.pdf](./OMISSION_Standard_v2.2.pdf) |
 | v2.1 | Superseded | [OMISSION_Standard_v2.1.pdf](./OMISSION_Standard_v2.1.pdf) |
 
-**v2.3:** aligns the Standard's scoring text with the Platform's implemented formulas. No Platform scoring code changed; the landing-page UNCRC example reproduces exactly. The World Report was recalculated on the v2.3 scale on 6 December 2026 from its June 2026 domain ratings (`tools/recalc_world_report.py`; original data in `data/`). Three entries whose scans read only a header or contents page are listed as not scored. The documents have not yet been re-scanned. See the amendments file.
+**v2.3:** the Platform is renamed 2.3 to match the Standard; its scoring code is unchanged from 2.2.1. The Standard v2.3 aligns the Standard's scoring text with the Platform's implemented formulas. No Platform scoring code changed; the landing-page UNCRC example reproduces exactly. The World Report was recalculated on the v2.3 scale on 6 December 2026 from its June 2026 domain ratings (`tools/recalc_world_report.py`; original data in `data/`). Three entries whose scans read only a header or contents page are listed as not scored. The documents have not yet been re-scanned. See the amendments file.
 
 **v2.2.1 patch notes:** Aggregate weighting formula made explicit for non-Platform auditors. Platform sync protocol now names the responsible maintainer and notification mechanism.
 
@@ -60,7 +60,7 @@ Rate each of the 8 domains yourself:
  
   - ### Deep Scan — AI Analysis
  
-  - Upload governance documents and an AI model reads them, returning evidence-based H and W scores per domain. For fully evidenced scores, use the OMISSION Standard v2.2.1 to conduct an auditor-verified assessment — the Standard produces H and W scores per domain that import directly into the Platform.
+  - Upload governance documents and an AI model reads them, returning evidence-based H and W scores per domain. For fully evidenced scores, use the OMISSION Standard v2.3 (the v2.2.1 text with the v2.3 amendments) to conduct an auditor-verified assessment — the Standard produces H and W scores per domain that import directly into the Platform.
  
   - ---
 

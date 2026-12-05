@@ -1,6 +1,6 @@
 # OMISSION Standard v2.3: Platform-Alignment Amendments
 
-**Status:** Current. Replaces §2.3 (scoring outputs table), §2.4 (Omission Risk Index definition), §2.5 (aggregate scoring) and adds a §4.4 changelog entry to v2.2.1. All other sections of v2.2.1 are unchanged. A consolidated PDF is to follow.
+**Status:** Current. Replaces §2.3 (scoring outputs table), §2.4 (Omission Risk Index definition), §2.5 (aggregate scoring) and adds a §4.4 changelog entry to v2.2.1. All other sections of v2.2.1 are unchanged. A consolidated PDF is to follow. Until then, read it with the full v2.2.1 text: [OMISSION_Standard_v2.2.1.pdf](./OMISSION_Standard_v2.2.1.pdf).
 **Release type:** Minor (scoring formula change, per §4.3).
 **Platform:** no scoring code changed. v2.3 brings the Standard's text into line with the Platform as implemented (`omission-platform.html`, `perDomain` and `aggregate`).
 
