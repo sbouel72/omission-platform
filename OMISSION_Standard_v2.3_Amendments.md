@@ -1,6 +1,6 @@
 # OMISSION Standard v2.3: Platform-Alignment Amendments
 
-**Status:** Current. Replaces §2.3 (scoring outputs table), §2.4 (Omission Risk Index definition), §2.5 (aggregate scoring) and adds a §4.4 changelog entry to v2.2.1. All other sections of v2.2.1 are unchanged. A consolidated PDF is to follow. Until then, read it with the full v2.2.1 text: [OMISSION_Standard_v2.2.1.pdf](./OMISSION_Standard_v2.2.1.pdf).
+**Status:** Current. Replaces §2.1 (scoring outputs table), §2.4 (Omission Risk Index definition), §2.5 (aggregate scoring) and adds a §4.4 changelog entry to v2.2.1. All other sections of v2.2.1 are unchanged. The consolidated edition is [OMISSION_Standard_v2.3.pdf](./OMISSION_Standard_v2.3.pdf), which carries these amendments in place within the full text.
 **Release type:** Minor (scoring formula change, per §4.3).
 **Platform:** no scoring code changed. v2.3 brings the Standard's text into line with the Platform as implemented (`omission-platform.html`, `perDomain` and `aggregate`).
 
@@ -17,7 +17,7 @@ Resolution: **the Platform's implementation is the reference.** The UNCRC sample
 
 **Caveat on the World Report 2026 data.** The World Report's Current and True columns follow a different convention from the Platform code: True is approximately 100 × mean(H) and Current is approximately 100 × mean(W×H), so both read as harm quantities and the Delta shows as negative. They are not on the v2.3 scale. True reproduces from the listed domain values; Current does so for only 6 of 31 frameworks (deviations up to 11 points). The Risk Delta and the per-domain ORI values are the comparable quantities. Until the World Report is recomputed, treat its Current and True columns as v2.2.1-era figures, not v2.3 scores. See the validation findings in the project notes.
 
-## §2.3 Scoring outputs (replacement)
+## §2.1 Scoring outputs (replacement)
 
 | Output | Definition |
 |---|---|
@@ -80,7 +80,7 @@ The H and W values are the recorded inputs of that run. Who assigned them and fr
 
 | Version | Date | Summary |
 |---|---|---|
-| 2.3 | [DATE OF RELEASE] | Platform-alignment amendments. Score direction clarified (Current Score higher = more concealment). ORI defined as H×−log₂(W); H×(1−W) renamed Omission Exposure. Aggregate changed to unweighted means as implemented. H = 0 domains included. Worked UNCRC example added. Withdrawn: "Domain Score … higher = better governance". Divergence found in review and corrected under §4.1/§4.2. |
+| 2.3 | 6 Dec 2026 | Platform-alignment amendments. Score direction clarified (Current Score higher = more concealment). ORI defined as H×−log₂(W); H×(1−W) renamed Omission Exposure. Aggregate changed to unweighted means as implemented. H = 0 domains included. Worked UNCRC example added. Withdrawn: "Domain Score … higher = better governance". Divergence found in review and corrected under §4.1/§4.2. |
 
 ## Open items (not changed in v2.3)
 

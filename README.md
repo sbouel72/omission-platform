@@ -26,7 +26,7 @@ The **OMISSION Standard** is the theoretical and operational backbone of this Pl
 
 | Version | Status | Document |
 | :--- | :--- | :--- |
-| **v2.3** | ✅ **Current active standard** (amendment text; consolidated PDF to follow) | [OMISSION_Standard_v2.3_Amendments.md](./OMISSION_Standard_v2.3_Amendments.md) |
+| **v2.3** | ✅ **Current active standard** (consolidated edition) | [OMISSION_Standard_v2.3.pdf](./OMISSION_Standard_v2.3.pdf) · amendment text: [OMISSION_Standard_v2.3_Amendments.md](./OMISSION_Standard_v2.3_Amendments.md) |
 | v2.2.1 | Superseded in §2.3–2.5 and §4.4 by v2.3 | [OMISSION_Standard_v2.2.1.pdf](./OMISSION_Standard_v2.2.1.pdf) |
 | v2.2 | Superseded | [OMISSION_Standard_v2.2.pdf](./OMISSION_Standard_v2.2.pdf) |
 | v2.1 | Superseded | [OMISSION_Standard_v2.1.pdf](./OMISSION_Standard_v2.1.pdf) |
