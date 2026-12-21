@@ -84,6 +84,8 @@ Rate each of the 8 domains yourself:
 
   Worked example (UNCRC): see [OMISSION_Standard_v2.3_Amendments.md](./OMISSION_Standard_v2.3_Amendments.md).
 
+  **Plain-language guide:** [OMISSION-scoring-explained.pdf](./OMISSION-scoring-explained.pdf) explains the scoring in two pages.
+
   ---
 
   ## The 8 domains
