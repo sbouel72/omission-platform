@@ -16,7 +16,7 @@ No installation. No backend. No data leaves your browser.
 | [omission-platform-welcome.html](https://github.com/sbouel72/omission-platform/blob/main/omission-platform-welcome.html) | Canonical alias — redirects to index.html |
 | [omission-platform.html](https://github.com/sbouel72/omission-platform/blob/main/omission-platform.html) | Core assessment tool — 7-stage flow, Quick Assessment, Deep Scan AI |
 | [world-report.html](https://github.com/sbouel72/omission-platform/blob/main/world-report.html) | World Report 2026 — compare your score against 28 frameworks across 13 jurisdictions (recalculated on v2.3; three insufficient documents not scored) |
-| [nexus-observatory.html](https://github.com/sbouel72/omission-platform/blob/main/nexus-observatory.html) | Pattern Observatory — systemic domain-level omission rankings across 39 frameworks |
+| [nexus-observatory.html](https://github.com/sbouel72/omission-platform/blob/main/nexus-observatory.html) | Pattern Observatory — systemic domain-level omission rankings across the same 28 scored frameworks |
 
 ---
 
@@ -68,12 +68,13 @@ Rate each of the 8 domains yourself:
 
   | Output | What it means |
   | :--- | :--- |
-  | **Harm potential (H)** | How badly the domain could harm the people it governs if it fails (0–1). The Standard calls this the *Visibility Deficit* score. |
-  | **Visibility (W)** | How well the framework makes the domain's risks visible to decision-makers (0.01–1). The Standard calls this the *Disclosure Score*. |
-  | **Omission Risk Index (ORI)** | Per domain: H × −log₂(W). ORI > 1.5 = harmful and structurally invisible; ORI > 3.0 = effectively erased. |
-  | **Current Score** | 100 × mean(W×H). **Higher means more harm is being concealed**, not better governance. |
-  | **True Score** | 100 × mean(H). The score if every domain were fully visible (W = 1). |
-  | **Risk Delta** | Current − True = 100 × mean(H×(1−W)). The share of harm potential the framework cannot see. |
+  | **Harm potential (H)** | How badly the domain could harm the people it governs if it fails (0–1). Anchors: 0 no meaningful impact, 0.25 limited, 0.50 serious, 0.75 severe, 1.00 catastrophic and irreversible. The Standard calls this the *Visibility Deficit* score. |
+  | **Visibility (W)** | How well the framework makes the domain's risks visible to decision-makers (0.01–1). Anchors: 1.00 actively measured and reported, 0.75 measured but not audited, 0.50 acknowledged but not measured, 0.25 mentioned in passing, 0.10 mentioned only incidentally, 0.01 not considered. The Standard calls this the *Disclosure Score*. |
+  | **Omission Risk Index (ORI)** | Per domain: H × −log₂(W). W is floored at 0.01. ORI > 1.5 = harmful and structurally invisible; ORI > 3.0 = effectively erased. |
+  | **Current Score** | 100 × (1 − mean(W×H)). Runs backwards: **100 = harm fully concealed, 0 = full visibility.** Higher is not better governance. |
+  | **True Score** | 100 × (1 − mean(H)). The same score if every domain were fully visible (W = 1). |
+  | **Risk Delta** | Current − True = 100 × mean(H×(1−W)). The harm the framework cannot see, and the verdict. Bands: under 10 low, 10–25 moderate, 25–40 high, 40+ critical. |
+  | **ORI %** (overall) | Mean domain ORI as a share of the maximum, −log₂(0.01) ≈ 6.64. |
 
   **Aggregation:** unweighted mean across the eight domains. A domain with H = 0 counts as a domain with no harm; it is not excluded.
 
@@ -82,6 +83,8 @@ Rate each of the 8 domains yourself:
   **Equivalent form:** with H̄ = mean(H) and R = Σ(W×H)/Σ(H), True = 100(1−H̄), Current = 100 − (100−True)×R, and Delta = (100−True)(1−R).
 
   Worked example (UNCRC): see [OMISSION_Standard_v2.3_Amendments.md](./OMISSION_Standard_v2.3_Amendments.md).
+
+  **Plain-language guide:** [OMISSION-scoring-explained.pdf](./OMISSION-scoring-explained.pdf) explains the scoring in two pages.
 
   ---
 
@@ -105,8 +108,8 @@ Rate each of the 8 domains yourself:
   | Provider | Model | Key |
   | :--- | :--- | :--- |
   | Claude (Anthropic) | claude-opus-4-6 (recommended) · claude-sonnet-4-6 (fast) | console.anthropic.com |
-  | GPT-4o (OpenAI) | gpt-4o | platform.openai.com |
-  | Gemini (Google) | gemini-1.5-flash | aistudio.google.com |
+  | GPT (OpenAI) | gpt-4.1 (recommended) · gpt-4.1-mini · gpt-4o · gpt-4o-mini | platform.openai.com |
+  | Gemini (Google) | gemini-2.5-flash (recommended) · gemini-2.5-flash-lite · gemini-2.5-pro · gemini-3.5-flash | aistudio.google.com |
 
   ---
 

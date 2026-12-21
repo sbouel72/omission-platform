@@ -58,6 +58,10 @@ input[type=range]{width:100%;accent-color:var(--orange)}
 .provider-btn{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 16px;font-size:13px;cursor:pointer;color:var(--muted);transition:.15s;display:flex;align-items:center;gap:8px}
 .provider-btn:hover{border-color:var(--muted2);color:var(--text)}
 .provider-btn.active{border-color:var(--orange);background:rgba(212,121,44,.1);color:var(--orange)}
+.provider-btn:focus{outline:none}
+.provider-btn:focus-visible{outline:2px solid var(--muted2);outline-offset:2px}
+.provider-btn:not(.active):focus{border-color:var(--border)}
+.provider-btn:not(.active):hover{border-color:var(--muted2)}
 
 /* ── UNIFIED TOP NAV ─────────────────────────────────────────── */
 #omission-topnav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(15,14,12,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:56px;}
@@ -168,15 +172,36 @@ const H_OPTIONS=[
   {value:0.00,label:"No meaningful impact",                example:"Everyone always retains full access regardless of system decisions."},
   {value:0.25,label:"Limited, recoverable impact",         example:"Minor inconvenience or temporary delay — resolved with effort."},
   {value:0.50,label:"Serious, lasting impact",             example:"Long-term disadvantage or measurable loss of opportunity."},
-  {value:0.75,label:"Severe impact on rights or identity", example:"Identity records can be altered or denied without consent."},
-  {value:1.00,label:"Catastrophic, irreversible impact",   example:"Identity or family ties can be permanently erased by the system."},
+  {value:0.75,label:"Severe impact on rights or identity", example:"Serious harm to a person's rights, identity or relationships that is hard to reverse."},
+  {value:1.00,label:"Catastrophic, irreversible impact",   example:"Permanent loss that the system cannot undo or repair."},
 ];
+/* Domain-specific wording for the two highest H anchors. The values and labels are
+   unchanged (Standard v2.3); only the example text adapts to the domain being rated. */
+const H_DOMAIN_EXAMPLES={
+  identity:         {0.75:"Identity records can be altered or denied without consent.",
+                     1.00:"A person's identity record can be permanently replaced or erased by the system."},
+  family:           {0.75:"Contact with parents, siblings or kin can be cut off without review.",
+                     1.00:"Family ties can be permanently severed and the link erased from the record."},
+  culture:          {0.75:"People can be cut off from their language, community or cultural practice for long periods.",
+                     1.00:"Connection to culture, language or Country can be permanently lost."},
+  information:      {0.75:"Records about a person can be withheld or redacted with no practical way to challenge it.",
+                     1.00:"Records about a person can be destroyed or permanently sealed from them."},
+  agency:           {0.75:"Decisions can be made about people with no practical way for them to act, appeal or be heard.",
+                     1.00:"People are permanently locked out of decisions about their own lives."},
+  consent:          {0.75:"Major decisions can proceed without informed agreement, or with consent obtained under pressure.",
+                     1.00:"Irreversible decisions can be made without consent and with no remedy afterwards."},
+  selfdetermination:{0.75:"Affected groups have no real say in the rules that govern them.",
+                     1.00:"Affected groups are permanently excluded from shaping or changing those rules."},
+  memory:           {0.75:"Records of what happened can be lost, scattered or made very hard to reach.",
+                     1.00:"The historical record of what happened can be permanently destroyed or rewritten."},
+};
+const hExample=(domainId,opt)=>H_DOMAIN_EXAMPLES[domainId]?.[opt.value]||opt.example;
 const W_OPTIONS=[
   {value:1.00,label:"Actively measured and reported",    example:"Tracked, audited, and reviewed — affected groups represented."},
   {value:0.75,label:"Measured but not audited",          example:"Data collected and reported but not independently verified or reviewed."},
   {value:0.50,label:"Acknowledged, but not measured",    example:"Named in policy but without data collection or tracking."},
-  {value:0.25,label:"Mentioned in passing",              example:"Appears in documentation or reports but receives no dedicated follow-up."},
-  {value:0.10,label:"Mentioned only incidentally",       example:"Brief reference in documentation — no dedicated follow-up."},
+  {value:0.25,label:"Mentioned in passing",              example:"Named as an issue in its own right (its own sentence, risk entry or heading), but with no commitment, owner, data or follow-up."},
+  {value:0.10,label:"Mentioned only incidentally",       example:"Only appears inside text about something else (a list, definition or footnote). Never raised as an issue in its own right."},
   {value:0.01,label:"Not considered at all",             example:"Completely outside the governance scope and terminology."},
 ];
 const W_FLOOR=0.01;
@@ -378,8 +403,8 @@ function NavRail({stage,setStage,unlocked,rows}){
     <nav className="flex-1 p-2 space-y-0.5 overflow-y-auto">
       {STAGES.map(s=>{
         const locked=!unlocked.includes(s.id),active=stage===s.id,Icon=s.icon;
-        return(<Tip key={s.id} content={locked?"Complete the assessment to unlock":s.label}>
-          <button disabled={locked} onClick={()=>!locked&&setStage(s.id)} style={{
+        return(<div key={s.id}>
+          <button disabled={locked} title={locked?"Complete the assessment to unlock":undefined} onClick={()=>!locked&&setStage(s.id)} style={{
             width:"100%",display:"flex",alignItems:"center",gap:8,padding:"7px 12px",borderRadius:8,
             border:"1px solid transparent",textAlign:"left",fontSize:12,cursor:locked?"not-allowed":"pointer",
             background:active?"rgba(212,121,44,.12)":"transparent",
@@ -387,10 +412,10 @@ function NavRail({stage,setStage,unlocked,rows}){
             color:active?"var(--orange)":locked?"var(--border)":"var(--muted)",
             transition:".15s"
           }}><Icon size={13} style={{flexShrink:0}}/><span>{s.label}</span>{locked&&<span className="ml-auto text-[9px]" style={{color:"var(--border)"}}>🔒</span>}</button>
-        </Tip>);
+        </div>);
       })}
     </nav>
-    <div style={{borderTop:"1px solid var(--border)",padding:4,height:144}}><Fp8 rows={rows}/></div>
+    <div style={{borderTop:"1px solid var(--border)",padding:4,height:144,flexShrink:0}}><Fp8 rows={rows}/></div>
   </div>);
 }
 
@@ -429,8 +454,8 @@ function StoryStage({onStart,institution,setInstitution}){
         {[
           {letter:"H",color:"var(--rose)",  title:"Harm potential",   body:"For each of 8 domains: if this domain were completely invisible to your governance, how severe is the worst-case impact on the people affected?"},
           {letter:"W",color:"var(--orange)",title:"Visibility weight", body:"Does your governance currently track, measure, or report this domain? Full measurement = 1.0, completely absent = 0.01."},
-          {letter:"⊕",color:"var(--amber)", title:"Current Score",    body:"100 × (1 − avg(W × H)). What your framework self-reports. High-harm, low-visibility domains are structurally discounted."},
-          {letter:"△",color:"#E89A5A",      title:"Risk Delta",       body:"The gap between what your framework reports and what it would report if every domain were fully visible. This is your hidden liability."},
+          {letter:"⊕",color:"var(--amber)", title:"Current Score",    body:"100 × (1 − avg(W × H)). Runs backwards: 100 = harm fully concealed, 0 = full visibility. High-harm, low-visibility domains barely register, so a framework that cannot see its harm scores high."},
+          {letter:"△",color:"#E89A5A",      title:"Risk Delta",       body:"Current Score minus True Score, where True Score = 100 × (1 − avg(H)) is the score with every domain fully visible (W = 1). It is the harm your framework cannot see: your hidden liability."},
         ].map(c=><div key={c.letter} className="o-card flex gap-3">
           <div className="w-7 h-7 rounded font-black text-sm flex items-center justify-center flex-shrink-0" style={{background:c.color+"22",color:c.color}}>{c.letter}</div>
           <div><div className="font-semibold text-sm mb-1" style={{color:"var(--text)"}}>{c.title}</div><div className="text-sm" style={{color:"var(--muted)"}}>{c.body}</div></div>
@@ -477,6 +502,7 @@ function StoryStage({onStart,institution,setInstitution}){
 }
 
 /* ── ASSESS ─────────────────────────────────────────────────── */
+function scrollMainToTop(){const el=document.getElementById("main-scroll-outer");if(el)el.scrollTo({top:0});window.scrollTo({top:0});}
 function QuizPanel({scores,setScore,onComplete}){
   const[idx,setIdx]=useState(0);
   const domain=DOMAINS[idx],current=scores[domain.id]||{};
@@ -484,6 +510,7 @@ function QuizPanel({scores,setScore,onComplete}){
   const ready=current.H!==undefined&&current.W!==undefined,isLast=idx===DOMAINS.length-1;
   const done=DOMAINS.filter(d=>scores[d.id]?.H!==undefined&&scores[d.id]?.W!==undefined).length;
   const pct=Math.round(((idx+1)/DOMAINS.length)*100);
+  useEffect(()=>{scrollMainToTop();},[idx]);
   return(<div style={{maxWidth:660}}>
     {/* Progress */}
     <div className="flex items-center justify-between mb-2">
@@ -521,7 +548,7 @@ function QuizPanel({scores,setScore,onComplete}){
             <span className="w-3 h-3 rounded-full border flex-shrink-0 mt-1" style={{background:current.H===opt.value?"var(--orange)":"transparent",borderColor:current.H===opt.value?"var(--orange)":"var(--muted2)"}}/>
             <div>
               <div style={{color:"var(--text)"}}>{opt.label}</div>
-              <div className="text-xs mt-0.5" style={{color:"var(--muted)"}}>{opt.example}</div>
+              <div className="text-xs mt-0.5" style={{color:"var(--muted)"}}>{hExample(domain.id,opt)}</div>
             </div>
           </label>
         ))}
@@ -669,7 +696,7 @@ function DeepScanPanel({onResult,onSkip}){
       <div className="text-sm font-semibold mb-2" style={{color:"var(--text)"}}>AI provider</div>
       <div className="flex gap-2 flex-wrap" style={{maxWidth:"100%"}}>
         {PROVIDERS.map(p=>(
-          <button key={p.id} onClick={()=>switchProvider(p)} className={`provider-btn${provider.id===p.id?" active":""}`}>
+          <button key={p.id} type="button" aria-pressed={provider.id===p.id} onClick={e=>{switchProvider(p);e.currentTarget.blur();}} className={`provider-btn${provider.id===p.id?" active":""}`}>
             <Bot size={13}/> {p.name} <span className="text-xs" style={{opacity:.6}}>({p.sub})</span>
           </button>
         ))}
@@ -752,7 +779,7 @@ function AssessStage({scores,setScore,applyDeepScan,onComplete}){
            cons:["Subject to self-report bias","Based on your knowledge, not documents"]},
           {id:"deepscan",icon:Bot,color:"#A78BFA",title:"Deep scan (AI)",time:"~2 minutes",
            why:"Upload your governance documents. An AI reads them and produces an evidence-based score with citations.",
-           pros:["Evidence-based — tied to actual text","Reduces self-report bias","Supports Claude, GPT-4o, Gemini"],
+           pros:["Evidence-based — tied to actual text","Reduces self-report bias","Works with Claude, GPT-4.1 or Gemini (pick the model)"],
            cons:["Needs an AI API key","Quality depends on document availability"]},
         ].map(m=>(
           <button key={m.id} onClick={()=>setMode(m.id)} className="text-left rounded-xl p-5 transition-all" style={{background:"var(--card)",border:`1px solid var(--border)`}}
@@ -796,21 +823,21 @@ function ScoringExplainer(){
         <div className="rounded-lg p-3 mb-4" style={{background:"rgba(212,121,44,.06)",border:"1px solid rgba(212,121,44,.2)",color:"var(--muted)"}}>
           A landlord who skips the smoke detector in the kitchen can claim a perfect fire safety record — because they never recorded a kitchen fire. The detector wasn't there to catch it. <strong style={{color:"var(--text)"}}>Governance frameworks work the same way.</strong> If a domain isn't being measured, its harms don't appear in the score. The framework looks healthy. The harm keeps accumulating.
         </div>
-        <div className="font-semibold mb-1" style={{color:"var(--text)"}}>The number that matters is the Blind Spot</div>
+        <div className="font-semibold mb-1" style={{color:"var(--text)"}}>The number that matters is the Risk Delta</div>
         <div className="mb-4" style={{color:"var(--muted)"}}>
-          Think of it as: how much harm is hiding in rooms your framework isn't watching? A high Visibility Score with a small Blind Spot means strong coverage. A high Visibility Score with a <strong style={{color:"var(--text)"}}>large Blind Spot means you appear well-governed while actual exposure is large</strong> — that gap is the omission.
+          Think of it as: how much harm is hiding in rooms your framework isn't watching? A small Risk Delta means the framework sees most of its harm. A <strong style={{color:"var(--text)"}}>large Risk Delta means it appears well-governed while actual exposure is large</strong>. That gap is the omission.
         </div>
         <div className="grid grid-cols-1 gap-2 mb-3">
           {[
-            {label:"Visibility Score — higher is genuinely better",color:"var(--orange)",body:"What share of your harm landscape is actively measured. 100 = every domain fully tracked. Unlike the other scores, higher always means better here."},
-            {label:"Blind Spot — the verdict number",color:"var(--rose)",body:"The harm your framework cannot see. Drives the verdict above. Under 10 = low risk. Over 40 = critical. This is the number a hostile reviewer will reach for first."},
-            {label:"Omission Risk Index",color:"var(--amber)",body:"Penalises domains where harm is high and visibility is near-zero. Uses information theory — one invisible high-harm domain can dominate this figure entirely."},
+            {label:"Current Score and True Score — read them backwards",color:"var(--orange)",body:"Both run from 0 to 100, where 100 = harm fully concealed and 0 = full visibility. Current Score = 100 × (1 − mean(W × H)), what the framework shows today. True Score = 100 × (1 − mean(H)), what it would show if every domain were fully visible (W = 1)."},
+            {label:"Risk Delta — the verdict number",color:"var(--rose)",body:"Current Score minus True Score: the harm your framework cannot see. Drives the verdict above. Under 10 = low risk. Over 40 = critical. This is the number a hostile reviewer will reach for first."},
+            {label:"Omission Risk Index (ORI)",color:"var(--amber)",body:"Penalises domains where harm is high and visibility is near-zero. Uses information theory — one invisible high-harm domain can dominate this figure entirely. Per domain, ORI = H × −log₂(W): above 1.5 = harmful and structurally invisible, above 3.0 = effectively erased. The overall ORI % is the average domain ORI as a share of the maximum possible, −log₂(0.01) ≈ 6.64."},
           ].map(c=><div key={c.label} className="rounded-lg p-3 flex gap-3" style={{background:"var(--bg)",border:`1px solid ${c.color}33`}}>
             <div className="w-1 rounded-full flex-shrink-0" style={{background:c.color}}/>
             <div><div className="text-xs font-bold mb-0.5" style={{color:c.color}}>{c.label}</div><div style={{color:"var(--muted)"}}>{c.body}</div></div>
           </div>)}
         </div>
-        <div className="text-xs" style={{color:"var(--muted2)"}}>Current Score and True Score appear in the tree below for full transparency. Blind Spot is the gap between them expressed as harm that isn't visible.</div>
+        <div className="text-xs" style={{color:"var(--muted2)"}}>Current Score and True Score appear in the tree below for full transparency. The Risk Delta is the gap between them, expressed as harm that isn't visible.</div>
         <div className="text-xs mt-2" style={{color:"var(--muted2)"}}>Scoring governed by the <a href="https://github.com/sbouel72/omission-platform/blob/main/OMISSION_Standard_v2.3_Amendments.md" target="_blank" rel="noopener" style={{color:"var(--orange)"}}>OMISSION Standard v2.3 ↗</a></div>
       </div>
     </div>}
@@ -827,20 +854,20 @@ function ResultsStage({rows,agg,deepScanMeta}){
 
     {/* Core metrics */}
     <div className="grid grid-cols-2 gap-3 mb-6">
-      <MetricCard label="Current Score"      value={fmt(agg.currentScore,0)}     tone="var(--orange)" tooltip="What your framework self-reports today (W×H weighted)"/>
-      <MetricCard label="True Score"         value={fmt(agg.trueScore,0)}        tone="#A78BFA"       tooltip="What it would report if every domain were fully visible"/>
-      <MetricCard label="Risk Delta"         value={`+${fmt(agg.riskDelta,0)}`}  tone="var(--rose)"   tooltip="The gap — how much better you appear than the full picture"/>
-      <MetricCard label="Blind Spots"        value={agg.blindSpotCount}          suffix={`/${DOMAINS.length}`} tone="var(--amber)" tooltip={`Domains with W < 0.3`}/>
+      <MetricCard label="Current Score"      value={fmt(agg.currentScore,0)}     tone="var(--orange)" tooltip="100 × (1 − mean(W×H)). 100 = harm fully concealed, 0 = full visibility"/>
+      <MetricCard label="True Score"         value={fmt(agg.trueScore,0)}        tone="#A78BFA"       tooltip="100 × (1 − mean(H)): the score if every domain were fully visible (W = 1)"/>
+      <MetricCard label="Risk Delta"         value={`+${fmt(agg.riskDelta,0)}`}  tone="var(--rose)"   tooltip="Current Score − True Score: the harm the framework cannot see"/>
+      <MetricCard label="Blind-spot domains" value={agg.blindSpotCount}          suffix={`/${DOMAINS.length}`} tone="var(--amber)" tooltip={`Domains with W < 0.3`}/>
     </div>
 
     {/* Rubric */}
     <div className="rounded-xl p-4 mb-8 flex items-start gap-4" style={{background:"var(--card)",border:`1px solid ${rubric.color}44`}}>
       <div className="w-2 self-stretch rounded-full flex-shrink-0" style={{background:rubric.color}}/>
       <div>
-        <div className="font-bold" style={{color:rubric.color}}>Blind Spot {fmt(agg.riskDelta,0)} — {rubric.label}</div>
+        <div className="font-bold" style={{color:rubric.color}}>Risk Delta {fmt(agg.riskDelta,0)} — {rubric.label}</div>
         <div className="text-sm mt-1" style={{color:"var(--muted)"}}>{rubric.note}</div>
         <div className="flex gap-4 mt-3 text-xs" style={{color:"var(--muted2)"}}>
-          <span style={{color:"var(--muted2)"}}>Blind Spot:</span>
+          <span style={{color:"var(--muted2)"}}>Risk Delta:</span>
           <span><strong style={{color:"var(--orange)"}}>0–10</strong> Low risk</span>
           <span><strong style={{color:"var(--amber)"}}>10–25</strong> Moderate</span>
           <span><strong style={{color:"#E89A5A)"}}>25–40</strong> High</span>
@@ -876,15 +903,15 @@ function ResultsStage({rows,agg,deepScanMeta}){
 
     {/* Tree */}
     <div className="rounded-xl p-5 mb-8" style={{background:"var(--card)",border:"1px solid var(--border)"}}>
-      <TreeNode label="Current Score — self-reported" value={fmt(agg.currentScore,1)} defaultOpen>
+      <TreeNode label="Current Score — 100 × (1 − mean(W×H))" value={fmt(agg.currentScore,1)} defaultOpen>
         <TreeNode label="mean(W×H) — visibility-weighted harm" value={fmt(100-agg.currentScore,1)} suffix="% burden" depth={1} defaultOpen>
           {rows.map(r=><TreeNode key={r.id} label={`${r.name}`} value={fmt(r.W*r.H,3)} depth={2} tone={r.W*r.H>0.3?"var(--rose)":r.W*r.H>0.15?"var(--amber)":"var(--text)"}/>)}
         </TreeNode>
-        <TreeNode label="True Score — if W=1 everywhere" value={fmt(agg.trueScore,1)} depth={1}>
+        <TreeNode label="True Score — 100 × (1 − mean(H)), W = 1 everywhere" value={fmt(agg.trueScore,1)} depth={1}>
           {rows.map(r=><TreeNode key={r.id} label={`${r.name} — H`} value={fmt(r.H,2)} depth={2} tone={r.H>0.6?"var(--rose)":r.H>0.3?"var(--amber)":"var(--text)"}/>)}
         </TreeNode>
         <TreeNode label="Omission Risk Index — H × −log₂(W)" value={fmt(agg.omissionRiskIndex,1)} suffix="%" depth={1} tone="var(--rose)">
-          <div className="text-xs px-4 py-2 mb-1 rounded" style={{marginLeft:16,background:"rgba(224,90,90,.07)",color:"var(--muted)"}}>ORI above 1.5 = domain is both harmful and structurally invisible. Above 3.0 = effectively erased from governance.</div>
+          <div className="text-xs px-4 py-2 mb-1 rounded" style={{marginLeft:16,background:"rgba(224,90,90,.07)",color:"var(--muted)"}}>The % is the average domain ORI as a share of the maximum possible, −log₂(0.01) ≈ 6.64 (a domain with H = 1 and W = 0.01). Per domain: ORI above 1.5 = harmful and structurally invisible; above 3.0 = effectively erased from governance.</div>
           {rows.map(r=><TreeNode key={r.id} label={`${r.name}`} value={fmt(r.A,2)} depth={2} tone={r.A>1.5?"var(--rose)":r.A>0.5?"var(--amber)":"var(--text)"}/>)}
         </TreeNode>
       </TreeNode>
@@ -1012,7 +1039,7 @@ function RedTeamStage({rows,deepScanMeta,agg}){
   const bsc=rows.filter(r=>r.W<0.3).length;
   const delta=agg.riskDelta;
   const verdict=
-    (bsc>=4||delta>=40)?"Your framework has systemic visibility gaps. "+(delta>=40?`The Risk Delta of ${fmt(delta,0)} is in the critical range — your self-reported score conceals more than it reveals. This is a structural condition, not an oversight.`:"More than half of domains are under-visible.")
+    (bsc>=4||delta>=40)?"Your framework has systemic visibility gaps. "+(delta>=40?`The Risk Delta of ${fmt(delta,0)} is in the critical range — your Current Score conceals more than it reveals. This is a structural condition, not an oversight.`:"More than half of domains are under-visible.")
     :(bsc>=2||delta>=25)?"Significant blind spots exist. "+(delta>=25?`A Risk Delta of ${fmt(delta,0)} means substantial harm is invisible to your framework. A targeted reform programme is recommended.`:"A targeted reform programme is recommended.")
     :delta>=10?`Coverage is partial. A Risk Delta of ${fmt(delta,0)} indicates meaningful harm that your framework does not yet see. Monitor and address the lowest-visibility domains.`
     :"Coverage is reasonable across all domains. Continue monitoring edge cases and newly emerging domains.";
@@ -1028,7 +1055,7 @@ function RedTeamStage({rows,deepScanMeta,agg}){
   return(<div style={{maxWidth:640}}>
     <div className="o-tag">Red Team</div>
     <h2 className="text-2xl font-bold mb-2" style={{color:"var(--text)"}}>Adversarial challenge</h2>
-    <p className="text-sm mb-8" style={{color:"var(--muted)"}}>A skeptical reviewer interrogates your framework's self-reported score. What would a critical outsider find?</p>
+    <p className="text-sm mb-8" style={{color:"var(--muted)"}}>A skeptical reviewer interrogates your framework's Current Score. What would a critical outsider find?</p>
     <div className="space-y-4">
       {findings.map(c=>(
         <div key={c.title} className="rounded-xl p-4 flex gap-3" style={{border:`1px solid ${c.color}44`,background:`${c.color}08`}}>
@@ -1047,7 +1074,8 @@ function RedTeamStage({rows,deepScanMeta,agg}){
 }
 
 /* ── CHALLENGE ──────────────────────────────────────────────── */
-function ChallengeStage({rows,agg,institution}){
+function ChallengeStage({rows,agg,institution,setInstitution}){
+  const[askName]=useState(()=>!institution.trim());
   const visible=rows.filter(r=>r.W>=0.5),estimated=rows.filter(r=>r.W<0.5&&r.H>0),omitted=rows.filter(r=>r.W<0.1);
   const[copied,setCopied]=useState(false);
   const exportTxt=()=>{
@@ -1077,8 +1105,8 @@ ${institutionLine}
   SCORE SUMMARY
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-  Current Score  ▸  ${fmt(agg.currentScore,0).padStart(3)} / 100   (what the framework reports)
-  True Score     ▸  ${fmt(agg.trueScore,0).padStart(3)} / 100   (if every domain were visible)
+  Current Score  ▸  ${fmt(agg.currentScore,0).padStart(3)} / 100   (100 = harm fully concealed, 0 = full visibility)
+  True Score     ▸  ${fmt(agg.trueScore,0).padStart(3)} / 100   (if every domain were fully visible, W = 1)
   Risk Delta     ▸  +${fmt(agg.riskDelta,0).padStart(2)}          (what is being hidden)
   Blind Spots    ▸  ${agg.blindSpotCount} / ${DOMAINS.length}          (domains W < 0.3)
 
@@ -1111,7 +1139,7 @@ ${institutionLine}
   OMISSION RISK VERDICT
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-  Blind Spot ${fmt(agg.riskDelta,0)} — ${rubricExp.label}
+  Risk Delta ${fmt(agg.riskDelta,0)} — ${rubricExp.label}
 
   ${rubricExp.note}
 
@@ -1126,6 +1154,7 @@ ${institutionLine}
   ORI = Omission Risk Index = H × −log₂(W)
         ORI > 1.5 = harmful and structurally invisible
         ORI > 3.0 = effectively erased from governance
+        Overall ORI % = mean domain ORI ÷ −log₂(0.01) (≈ 6.64) × 100
 
 ${domainLines}
 
@@ -1179,16 +1208,22 @@ ${domainLines}
       <p className="font-bold text-lg leading-snug" style={{color:"var(--text)",marginBottom:12}}>Publish the detection probability for every domain you govern.</p>
       <p className="font-bold text-lg leading-snug" style={{color:"var(--text)"}}>Recompute your ethics score with the omitted rights returned to the denominator.</p>
       <p className="mt-4 text-sm" style={{color:"var(--muted)"}}>If the score holds, say so publicly. If it drops, the gap that appears is the omission — and it now has a name.</p>
-      <div className="mt-4 text-sm font-semibold" style={{color:"var(--rose)"}}>Institution named: {institution}</div>
+      {!askName
+        ?<div className="mt-4 text-sm font-semibold" style={{color:"var(--rose)"}}>Institution named: {institution.trim()}</div>
+        :<div className="mt-4">
+          <div className="text-xs mb-1" style={{color:"var(--muted)"}}>Name the institution this brief is addressed to:</div>
+          <input value={institution} onChange={e=>setInstitution(e.target.value)} placeholder="e.g. Department of Families, 2025 Child Safety Framework"
+            className="w-full rounded-lg px-3 py-2 text-sm outline-none" style={{background:"var(--card)",border:"1px solid var(--border)",color:"var(--text)",maxWidth:520}}/>
+        </div>}
     </div>
     <div className="mt-8 grid grid-cols-3 gap-3">
-      <MetricCard label="Reports"      value={fmt(agg.currentScore,0)} tone="var(--orange)"/>
-      <MetricCard label="Would report" value={fmt(agg.trueScore,0)}    tone="#A78BFA"/>
-      <MetricCard label="Gap"          value={`+${fmt(agg.riskDelta,0)}`}    tone="var(--rose)"/>
+      <MetricCard label="Current Score" value={fmt(agg.currentScore,0)} tone="var(--orange)"/>
+      <MetricCard label="True Score"   value={fmt(agg.trueScore,0)}    tone="#A78BFA"/>
+      <MetricCard label="Risk Delta"   value={`+${fmt(agg.riskDelta,0)}`}    tone="var(--rose)"/>
     </div>
     <div className="mt-8 flex gap-3 flex-wrap">
       <button className="o-btn" onClick={exportTxt}><Download size={14}/> Export report</button>
-      <button className="o-btn-ghost" onClick={()=>{navigator.clipboard?.writeText(`OMISSION | Reports ${fmt(agg.currentScore,0)} · True ${fmt(agg.trueScore,0)} · Gap +${fmt(agg.riskDelta,0)} · ${agg.blindSpotCount} blind spots · ${rubric.label}`);setCopied(true);setTimeout(()=>setCopied(false),2000);}}>
+      <button className="o-btn-ghost" onClick={()=>{navigator.clipboard?.writeText(`OMISSION | Current ${fmt(agg.currentScore,0)} · True ${fmt(agg.trueScore,0)} · Risk Delta +${fmt(agg.riskDelta,0)} · ${agg.blindSpotCount} blind spots · ${rubric.label}`);setCopied(true);setTimeout(()=>setCopied(false),2000);}}>
         {copied?<CheckCircle size={14} style={{color:"var(--orange)"}}/>:<Copy size={14}/>} {copied?"Copied!":"Copy summary"}
       </button>
 
@@ -1205,7 +1240,7 @@ ${domainLines}
         <a href="nexus-observatory.html" style={{display:"flex",alignItems:"center",justifyContent:"space-between",textDecoration:"none",padding:"12px 16px",borderRadius:8,border:"1px solid var(--border)",background:"var(--bg)"}}>
           <div>
             <div className="text-sm font-semibold" style={{color:"var(--text)"}}>See which domains are most omitted globally</div>
-            <div className="text-xs mt-0.5" style={{color:"var(--muted)"}}>Pattern Observatory — systemic findings across 39 scored frameworks</div>
+            <div className="text-xs mt-0.5" style={{color:"var(--muted)"}}>Pattern Observatory — domain patterns across the same 28 scored frameworks</div>
           </div>
           <ArrowRight size={16} style={{color:"var(--orange)",flexShrink:0,marginLeft:12}}/>
         </a>
@@ -1221,6 +1256,14 @@ ${domainLines}
       <button className="o-btn-ghost" onClick={()=>{if(navigator.share)navigator.share({title:"OMISSION Platform",text:`My governance score: ${fmt(agg.currentScore,0)} / 100 (true: ${fmt(agg.trueScore,0)}, gap: +${fmt(agg.riskDelta,0)})`,url:window.location.href}).catch(()=>{});}}><Share2 size={14}/> Share</button>
     </div>
   </div>);
+}
+
+/* ── FOOTER DISCLAIMER ── */
+function AppFooter(){
+  return(<footer className="text-[11px] leading-relaxed" style={{marginTop:48,paddingTop:12,borderTop:"1px solid var(--border)",color:"var(--muted2)",maxWidth:840}}>
+    OMISSION Standard v2.3 and Platform 2.3 methodology © Shane Bouel, all rights reserved.
+    {" "}This is a governance assessment tool. It is not a statutory, regulatory or accredited audit, and its scores are not legal findings or professional advice.
+  </footer>);
 }
 
 /* ── APP ────────────────────────────────────────────────────── */
@@ -1240,7 +1283,8 @@ function App(){
   const rows=useMemo(()=>perDomain(safeScores),[safeScores]);
   const agg=useMemo(()=>aggregate(rows),[rows]);
   const unlocked=completed?STAGES.map(s=>s.id):["story","assess"];
-  return(<div style={{display:"flex",height:"100dvh",width:"100%",overflow:"hidden",background:"var(--bg)",color:"var(--text)",flexDirection:"column"}}>
+  useEffect(()=>{scrollMainToTop();},[stage]);
+  return(<div style={{display:"flex",height:"100%",width:"100%",overflow:"hidden",background:"var(--bg)",color:"var(--text)",flexDirection:"column"}}>
     <div style={{display:"flex",flex:1,overflow:"hidden"}}>
     <NavRail stage={stage} setStage={setStage} unlocked={unlocked} rows={rows}/>
     <div style={{flex:1,overflowY:"auto"}} id="main-scroll-outer">
@@ -1251,7 +1295,8 @@ function App(){
         {stage==="scenario"  &&<ScenarioStage baseScores={safeScores} rows={rows}/>}
         {stage==="signature" &&<SignatureStage rows={rows}/>}
         {stage==="redteam"   &&<RedTeamStage rows={rows} deepScanMeta={deepScanMeta} agg={agg}/>}
-        {stage==="challenge" &&<ChallengeStage rows={rows} agg={agg} institution={institution}/>}
+        {stage==="challenge" &&<ChallengeStage rows={rows} agg={agg} institution={institution} setInstitution={setInstitution}/>}
+        <AppFooter/>
       </div>
     </div>
     </div>
