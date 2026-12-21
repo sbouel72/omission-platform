@@ -317,14 +317,16 @@ footer a:hover{color:var(--muted);}
 
   <h2>How the Score Works</h2>
 
-  <p><strong>H</strong> is harm potential (0–1): how severely this domain damages people if it fails. <strong>W</strong> is visibility (0.01–1): how clearly the framework currently sees and measures this domain. The <strong>Risk Delta</strong> is the number that matters — the gap between what is reported and what is actually at risk.</p>
+  <p><strong>H</strong> is harm potential (0–1): how severely this domain damages people if it fails. <strong>W</strong> is visibility (0.01–1): how clearly the framework currently sees and measures this domain. Both scores run backwards: <strong>100 = harm fully concealed, 0 = full visibility</strong>. The <strong>Risk Delta</strong> is the number that matters: the gap between the Current Score and the True Score, which is the harm the framework cannot see.</p>
+
+  <p><strong>H scale:</strong> 0 no meaningful impact · 0.25 limited, recoverable · 0.50 serious, lasting · 0.75 severe · 1.00 catastrophic, irreversible. <strong>W scale:</strong> 1.00 actively measured and reported · 0.75 measured, not audited · 0.50 acknowledged, not measured · 0.25 mentioned in passing · 0.10 mentioned only incidentally · 0.01 not considered at all.</p>
 
   <div class="formula">
     <span class="fl">The measurement model</span>
-    Current Score &nbsp;= 100 × avg(1 − W×H) &nbsp;&nbsp;&nbsp;&nbsp;<span class="fc">// higher = more harm is hidden</span><br>
-    True Score &nbsp;&nbsp;&nbsp;&nbsp;= 100 × avg(1 − H) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="fc">// if every domain were fully visible</span><br>
+    Current Score &nbsp;= 100 × avg(1 − W×H) &nbsp;&nbsp;&nbsp;&nbsp;<span class="fc">// 100 = fully concealed, 0 = fully visible</span><br>
+    True Score &nbsp;&nbsp;&nbsp;&nbsp;= 100 × avg(1 − H) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="fc">// the same, if every domain were fully visible (W = 1)</span><br>
     Risk Delta &nbsp;&nbsp;&nbsp;&nbsp;= Current Score − True Score &nbsp;&nbsp;&nbsp;<span class="fc">// what is being hidden</span><br>
-    ORI &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= H × −log₂(W) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="fc">// per-domain omission severity</span>
+    ORI &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= H × −log₂(W) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="fc">// per domain; overall ORI % = mean ORI ÷ −log₂(0.01) ≈ 6.64</span>
   </div>
 
   <h2>How to Read Your Score</h2>
@@ -365,12 +367,12 @@ footer a:hover{color:var(--muted);}
     <div class="ocard">
       <span class="oc-lbl">Primary verdict</span>
       <span class="oc-name">Risk Delta</span>
-      <span class="oc-desc">The gap between what the framework reports and what is actually at risk. This is the number that drives the verdict.</span>
+      <span class="oc-desc">Current Score minus True Score: the harm the framework cannot see. Under 10 low, 10–25 moderate, 25–40 high, 40+ critical. This is the number that drives the verdict.</span>
     </div>
     <div class="ocard">
       <span class="oc-lbl">Per domain</span>
       <span class="oc-name">Omission Risk Index</span>
-      <span class="oc-desc">H × −log₂(W). Penalises domains where harm is high and visibility is near-zero. ORI > 3.0 = effectively erased.</span>
+      <span class="oc-desc">H × −log₂(W). Penalises domains where harm is high and visibility is near-zero. ORI > 1.5 = harmful and structurally invisible; ORI > 3.0 = effectively erased.</span>
     </div>
     <div class="ocard">
       <span class="oc-lbl">Comparison</span>
@@ -394,7 +396,7 @@ footer a:hover{color:var(--muted);}
     <li><div class="sb"><strong>Name the institution you are scoring</strong><span>Required before you begin. Carries through to your exported report and filename. The assessment is only meaningful when it is specific.</span></div></li>
     <li><div class="sb"><strong>Quick Assessment (~5 min)</strong><span>Rate each of the eight domains yourself across two questions: H (harm potential) and W (visibility). Six options each, from "actively measured and audited" to "not considered at all". The Risk Delta calculates live as you answer.</span></div></li>
     <li><div class="sb"><strong>Deep Scan (~2 min)</strong><span>Upload governance documents — policies, frameworks, board reports, conventions. An AI model reads them and returns evidence-based H and W scores per domain, with a short evidence quote and confidence rating for each. Supports Claude, GPT-4.1, and Gemini. You supply your own API key.</span></div></li>
-    <li><div class="sb"><strong>Read the Risk Delta — not the headline score</strong><span>A high Current Score sounds good. If the Risk Delta is also high, the framework appears healthy precisely because it cannot see the harm. The delta is your real verdict.</span></div></li>
+    <li><div class="sb"><strong>Read the Risk Delta — not the headline score</strong><span>A high Current Score is not a good result: the score runs backwards, so it means harm is being concealed. If the Risk Delta is also high, the framework appears healthy precisely because it cannot see the harm. The delta is your real verdict.</span></div></li>
     <li><div class="sb"><strong>Use the falsifiable ask</strong><span>Name the institution you are challenging. The platform generates a specific ask: publish detection probabilities for every domain, recompute with omitted rights in the denominator. If the score holds, say so publicly. If it drops, the gap now has a name.</span></div></li>
   </ol>
 

@@ -429,8 +429,8 @@ function StoryStage({onStart,institution,setInstitution}){
         {[
           {letter:"H",color:"var(--rose)",  title:"Harm potential",   body:"For each of 8 domains: if this domain were completely invisible to your governance, how severe is the worst-case impact on the people affected?"},
           {letter:"W",color:"var(--orange)",title:"Visibility weight", body:"Does your governance currently track, measure, or report this domain? Full measurement = 1.0, completely absent = 0.01."},
-          {letter:"⊕",color:"var(--amber)", title:"Current Score",    body:"100 × (1 − avg(W × H)). What your framework self-reports. High-harm, low-visibility domains are structurally discounted."},
-          {letter:"△",color:"#E89A5A",      title:"Risk Delta",       body:"The gap between what your framework reports and what it would report if every domain were fully visible. This is your hidden liability."},
+          {letter:"⊕",color:"var(--amber)", title:"Current Score",    body:"100 × (1 − avg(W × H)). Runs backwards: 100 = harm fully concealed, 0 = full visibility. High-harm, low-visibility domains barely register, so a framework that cannot see its harm scores high."},
+          {letter:"△",color:"#E89A5A",      title:"Risk Delta",       body:"Current Score minus True Score, where True Score = 100 × (1 − avg(H)) is the score with every domain fully visible (W = 1). It is the harm your framework cannot see: your hidden liability."},
         ].map(c=><div key={c.letter} className="o-card flex gap-3">
           <div className="w-7 h-7 rounded font-black text-sm flex items-center justify-center flex-shrink-0" style={{background:c.color+"22",color:c.color}}>{c.letter}</div>
           <div><div className="font-semibold text-sm mb-1" style={{color:"var(--text)"}}>{c.title}</div><div className="text-sm" style={{color:"var(--muted)"}}>{c.body}</div></div>
@@ -827,9 +827,9 @@ function ResultsStage({rows,agg,deepScanMeta}){
 
     {/* Core metrics */}
     <div className="grid grid-cols-2 gap-3 mb-6">
-      <MetricCard label="Current Score"      value={fmt(agg.currentScore,0)}     tone="var(--orange)" tooltip="What your framework self-reports today (W×H weighted)"/>
-      <MetricCard label="True Score"         value={fmt(agg.trueScore,0)}        tone="#A78BFA"       tooltip="What it would report if every domain were fully visible"/>
-      <MetricCard label="Risk Delta"         value={`+${fmt(agg.riskDelta,0)}`}  tone="var(--rose)"   tooltip="The gap — how much better you appear than the full picture"/>
+      <MetricCard label="Current Score"      value={fmt(agg.currentScore,0)}     tone="var(--orange)" tooltip="100 × (1 − mean(W×H)). 100 = harm fully concealed, 0 = full visibility"/>
+      <MetricCard label="True Score"         value={fmt(agg.trueScore,0)}        tone="#A78BFA"       tooltip="100 × (1 − mean(H)): the score if every domain were fully visible (W = 1)"/>
+      <MetricCard label="Risk Delta"         value={`+${fmt(agg.riskDelta,0)}`}  tone="var(--rose)"   tooltip="Current Score − True Score: the harm the framework cannot see"/>
       <MetricCard label="Blind Spots"        value={agg.blindSpotCount}          suffix={`/${DOMAINS.length}`} tone="var(--amber)" tooltip={`Domains with W < 0.3`}/>
     </div>
 
@@ -876,11 +876,11 @@ function ResultsStage({rows,agg,deepScanMeta}){
 
     {/* Tree */}
     <div className="rounded-xl p-5 mb-8" style={{background:"var(--card)",border:"1px solid var(--border)"}}>
-      <TreeNode label="Current Score — self-reported" value={fmt(agg.currentScore,1)} defaultOpen>
+      <TreeNode label="Current Score — 100 × (1 − mean(W×H))" value={fmt(agg.currentScore,1)} defaultOpen>
         <TreeNode label="mean(W×H) — visibility-weighted harm" value={fmt(100-agg.currentScore,1)} suffix="% burden" depth={1} defaultOpen>
           {rows.map(r=><TreeNode key={r.id} label={`${r.name}`} value={fmt(r.W*r.H,3)} depth={2} tone={r.W*r.H>0.3?"var(--rose)":r.W*r.H>0.15?"var(--amber)":"var(--text)"}/>)}
         </TreeNode>
-        <TreeNode label="True Score — if W=1 everywhere" value={fmt(agg.trueScore,1)} depth={1}>
+        <TreeNode label="True Score — 100 × (1 − mean(H)), W = 1 everywhere" value={fmt(agg.trueScore,1)} depth={1}>
           {rows.map(r=><TreeNode key={r.id} label={`${r.name} — H`} value={fmt(r.H,2)} depth={2} tone={r.H>0.6?"var(--rose)":r.H>0.3?"var(--amber)":"var(--text)"}/>)}
         </TreeNode>
         <TreeNode label="Omission Risk Index — H × −log₂(W)" value={fmt(agg.omissionRiskIndex,1)} suffix="%" depth={1} tone="var(--rose)">
@@ -1012,7 +1012,7 @@ function RedTeamStage({rows,deepScanMeta,agg}){
   const bsc=rows.filter(r=>r.W<0.3).length;
   const delta=agg.riskDelta;
   const verdict=
-    (bsc>=4||delta>=40)?"Your framework has systemic visibility gaps. "+(delta>=40?`The Risk Delta of ${fmt(delta,0)} is in the critical range — your self-reported score conceals more than it reveals. This is a structural condition, not an oversight.`:"More than half of domains are under-visible.")
+    (bsc>=4||delta>=40)?"Your framework has systemic visibility gaps. "+(delta>=40?`The Risk Delta of ${fmt(delta,0)} is in the critical range — your Current Score conceals more than it reveals. This is a structural condition, not an oversight.`:"More than half of domains are under-visible.")
     :(bsc>=2||delta>=25)?"Significant blind spots exist. "+(delta>=25?`A Risk Delta of ${fmt(delta,0)} means substantial harm is invisible to your framework. A targeted reform programme is recommended.`:"A targeted reform programme is recommended.")
     :delta>=10?`Coverage is partial. A Risk Delta of ${fmt(delta,0)} indicates meaningful harm that your framework does not yet see. Monitor and address the lowest-visibility domains.`
     :"Coverage is reasonable across all domains. Continue monitoring edge cases and newly emerging domains.";
@@ -1028,7 +1028,7 @@ function RedTeamStage({rows,deepScanMeta,agg}){
   return(<div style={{maxWidth:640}}>
     <div className="o-tag">Red Team</div>
     <h2 className="text-2xl font-bold mb-2" style={{color:"var(--text)"}}>Adversarial challenge</h2>
-    <p className="text-sm mb-8" style={{color:"var(--muted)"}}>A skeptical reviewer interrogates your framework's self-reported score. What would a critical outsider find?</p>
+    <p className="text-sm mb-8" style={{color:"var(--muted)"}}>A skeptical reviewer interrogates your framework's Current Score. What would a critical outsider find?</p>
     <div className="space-y-4">
       {findings.map(c=>(
         <div key={c.title} className="rounded-xl p-4 flex gap-3" style={{border:`1px solid ${c.color}44`,background:`${c.color}08`}}>
@@ -1077,8 +1077,8 @@ ${institutionLine}
   SCORE SUMMARY
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-  Current Score  ▸  ${fmt(agg.currentScore,0).padStart(3)} / 100   (what the framework reports)
-  True Score     ▸  ${fmt(agg.trueScore,0).padStart(3)} / 100   (if every domain were visible)
+  Current Score  ▸  ${fmt(agg.currentScore,0).padStart(3)} / 100   (100 = harm fully concealed, 0 = full visibility)
+  True Score     ▸  ${fmt(agg.trueScore,0).padStart(3)} / 100   (if every domain were fully visible, W = 1)
   Risk Delta     ▸  +${fmt(agg.riskDelta,0).padStart(2)}          (what is being hidden)
   Blind Spots    ▸  ${agg.blindSpotCount} / ${DOMAINS.length}          (domains W < 0.3)
 
@@ -1182,13 +1182,13 @@ ${domainLines}
       <div className="mt-4 text-sm font-semibold" style={{color:"var(--rose)"}}>Institution named: {institution}</div>
     </div>
     <div className="mt-8 grid grid-cols-3 gap-3">
-      <MetricCard label="Reports"      value={fmt(agg.currentScore,0)} tone="var(--orange)"/>
-      <MetricCard label="Would report" value={fmt(agg.trueScore,0)}    tone="#A78BFA"/>
+      <MetricCard label="Current Score" value={fmt(agg.currentScore,0)} tone="var(--orange)"/>
+      <MetricCard label="True Score"   value={fmt(agg.trueScore,0)}    tone="#A78BFA"/>
       <MetricCard label="Gap"          value={`+${fmt(agg.riskDelta,0)}`}    tone="var(--rose)"/>
     </div>
     <div className="mt-8 flex gap-3 flex-wrap">
       <button className="o-btn" onClick={exportTxt}><Download size={14}/> Export report</button>
-      <button className="o-btn-ghost" onClick={()=>{navigator.clipboard?.writeText(`OMISSION | Reports ${fmt(agg.currentScore,0)} · True ${fmt(agg.trueScore,0)} · Gap +${fmt(agg.riskDelta,0)} · ${agg.blindSpotCount} blind spots · ${rubric.label}`);setCopied(true);setTimeout(()=>setCopied(false),2000);}}>
+      <button className="o-btn-ghost" onClick={()=>{navigator.clipboard?.writeText(`OMISSION | Current ${fmt(agg.currentScore,0)} · True ${fmt(agg.trueScore,0)} · Gap +${fmt(agg.riskDelta,0)} · ${agg.blindSpotCount} blind spots · ${rubric.label}`);setCopied(true);setTimeout(()=>setCopied(false),2000);}}>
         {copied?<CheckCircle size={14} style={{color:"var(--orange)"}}/>:<Copy size={14}/>} {copied?"Copied!":"Copy summary"}
       </button>
 
