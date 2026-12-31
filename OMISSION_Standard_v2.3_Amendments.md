@@ -8,7 +8,7 @@
 
 A review of the Standard against the Platform found the two diverged on formula architecture, which §4.1 treats as a governance failure of the Standard. v2.3 is the documented review and correction. The divergences:
 
-1. **Direction of the score.** v2.2.1 defined Domain Score as health ("higher = better governance"). The Platform's Current Score rises as more harm is concealed.
+1. **Direction of the score.** v2.2.1 defined Domain Score as health ("higher = better governance"). The Platform's Current Score rises as more harm is concealed, for the same True Score.
 2. **Omission Risk Index.** v2.2.1 stated H×(1−W) and called it identical to the Platform. The Platform uses H × −log₂(W).
 3. **Aggregation.** v2.2.1 specified an H-weighted mean of Domain Scores. The Platform uses unweighted means of W×H and of H.
 4. **Zero-harm domains.** v2.2.1 excluded H = 0 domains. The Platform includes them.
