@@ -122,7 +122,8 @@ def main():
     # Source line and note
     sub(r"31 governance frameworks scored across 16 jurisdictions using the (<a [^>]*>OMISSION Standard v2\.2\.1 ↗</a>)\.",
         f"Domain ratings from the June 2026 assessment (rated under the \\1). Scores recalculated on Standard v2.3 on 6 December 2026.")
-    note = (f"<strong style=\"color:#c83c32;\">Recalculated, not yet re-scanned.</strong> Scores now use the "
+    note = (f"<strong style=\"color:#c83c32;\">Warning: these ratings came from partial reads.</strong> The June 2026 scan read only the opening pages of each document, so visibility may be understated and Risk Deltas overstated. A re-rating is under way. "
+            f"<strong style=\"color:#c83c32;\">Recalculated, not yet re-scanned.</strong> Scores now use the "
             f"<a href=\"https://github.com/sbouel72/omission-platform/blob/main/OMISSION_Standard_v2.3_Amendments.md\" target=\"_blank\" rel=\"noopener\" style=\"color:#d4824a;\">v2.3 Standard ↗</a>, "
             f"the same formulas as the Platform: for the same True Score, a higher Current Score means more harm is concealed. "
             f"Three entries were removed because the scan read a page header or contents page instead of the document (listed at the end). "
