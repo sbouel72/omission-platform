@@ -295,7 +295,7 @@ footer a:hover{color:var(--muted);}
 
       <!-- Inversion note -->
       <div class="note" style="margin-top:28px;">
-        <strong>The score works backwards.</strong> 62/100 means the framework is under pressure — some harm is visible. The true score if every domain were fully measured is 26/100. The 36-point gap is what the Convention cannot see about itself.
+        <strong>Read the gap, not the score.</strong> 62/100 is what the framework&#39;s own visibility shows. The true score if every domain were fully measured is 26/100. The 36-point gap is what the Convention cannot see about itself.
       </div>
     </div>
 
@@ -323,7 +323,7 @@ footer a:hover{color:var(--muted);}
 
   <div class="formula">
     <span class="fl">The measurement model</span>
-    Current Score &nbsp;= 100 × avg(1 − W×H) &nbsp;&nbsp;&nbsp;&nbsp;<span class="fc">// 100 = fully concealed, 0 = fully visible</span><br>
+    Current Score &nbsp;= 100 × avg(1 − W×H) &nbsp;&nbsp;&nbsp;&nbsp;<span class="fc">// as the framework sees it; 100 = no harm in view</span><br>
     True Score &nbsp;&nbsp;&nbsp;&nbsp;= 100 × avg(1 − H) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="fc">// the same, if every domain were fully visible (W = 1)</span><br>
     Risk Delta &nbsp;&nbsp;&nbsp;&nbsp;= Current Score − True Score &nbsp;&nbsp;&nbsp;<span class="fc">// what is being hidden</span><br>
     ORI &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= H × −log₂(W) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="fc">// per domain; overall ORI % = mean ORI ÷ −log₂(0.01) ≈ 6.64</span>
@@ -331,7 +331,7 @@ footer a:hover{color:var(--muted);}
 
   <h2>How to Read Your Score</h2>
 
-  <p>The Current Score grades the <strong>system</strong> — not the people it governs. A high score means the governance framework is successfully concealing its harm exposure. A low score means it cannot.</p>
+  <p>The Current Score grades the <strong>system</strong> — not the people it governs. It is not a verdict on its own: a framework where little harm is possible also scores near 100. The Risk Delta, the gap to the True Score, is the harm the framework conceals.</p>
 
   <table class="inv-table">
     <thead>
@@ -396,7 +396,7 @@ footer a:hover{color:var(--muted);}
     <li><div class="sb"><strong>Name the institution you are scoring</strong><span>Required before you begin. Carries through to your exported report and filename. The assessment is only meaningful when it is specific.</span></div></li>
     <li><div class="sb"><strong>Quick Assessment (~5 min)</strong><span>Rate each of the eight domains yourself across two questions: H (harm potential) and W (visibility). Six options each, from "actively measured and audited" to "not considered at all". The Risk Delta calculates live as you answer.</span></div></li>
     <li><div class="sb"><strong>Deep Scan (~2 min)</strong><span>Upload governance documents — policies, frameworks, board reports, conventions. An AI model reads them and returns evidence-based H and W scores per domain, with a short evidence quote and confidence rating for each. Supports Claude, GPT-4.1, and Gemini. You supply your own API key.</span></div></li>
-    <li><div class="sb"><strong>Read the Risk Delta — not the headline score</strong><span>A high Current Score is not a good result: the score runs backwards, so it means harm is being concealed. If the Risk Delta is also high, the framework appears healthy precisely because it cannot see the harm. The delta is your real verdict.</span></div></li>
+    <li><div class="sb"><strong>Read the Risk Delta — not the headline score</strong><span>The Current Score is not a verdict on its own: it reads 100 when no harm is in view. If the Risk Delta is high, the framework appears healthy precisely because it cannot see the harm. The delta is your real verdict.</span></div></li>
     <li><div class="sb"><strong>Use the falsifiable ask</strong><span>Name the institution you are challenging. The platform generates a specific ask: publish detection probabilities for every domain, recompute with omitted rights in the denominator. If the score holds, say so publicly. If it drops, the gap now has a name.</span></div></li>
   </ol>
 
