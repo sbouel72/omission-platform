@@ -97,7 +97,7 @@ def main():
         rf"\g<1>{top['domain']}\g<2>{top['ori']:.2f}")
     sub(r"(<div class=\"hs-val h\">)\d+(</div><div class=\"hs-lbl\">Frameworks scored)", rf"\g<1>{n}\2")
     sub(r"(<div class=\"hs-val c\">)[^<]*(</div><div class=\"hs-lbl\">Avg risk delta)", rf"\g<1>+{md:.1f}\2")
-    for lab, val, sub_ in (("Avg current score", f"{mc:.1f}", "Harm concealed · higher is worse"),
+    for lab, val, sub_ in (("Avg current score", f"{mc:.1f}", "As the framework sees it"),
                            ("Avg true score", f"{mt:.1f}", "If every domain were visible"),
                            ("Avg risk delta", f"+{md:.1f}", "Harm not visible")):
         sub(rf"(<div class=\"ss-val\"[^>]*>)[^<]*(</div>\s*<div class=\"ss-lbl\">{lab}</div>\s*<div class=\"ss-sub\">)[^<]*",

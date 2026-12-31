@@ -8,7 +8,7 @@
 
 A review of the Standard against the Platform found the two diverged on formula architecture, which §4.1 treats as a governance failure of the Standard. v2.3 is the documented review and correction. The divergences:
 
-1. **Direction of the score.** v2.2.1 defined Domain Score as health ("higher = better governance"). The Platform's Current Score rises as more harm is concealed.
+1. **Direction of the score.** v2.2.1 defined Domain Score as health ("higher = better governance"). The Platform's Current Score rises as more harm is concealed, for the same True Score.
 2. **Omission Risk Index.** v2.2.1 stated H×(1−W) and called it identical to the Platform. The Platform uses H × −log₂(W).
 3. **Aggregation.** v2.2.1 specified an H-weighted mean of Domain Scores. The Platform uses unweighted means of W×H and of H.
 4. **Zero-harm domains.** v2.2.1 excluded H = 0 domains. The Platform includes them.
@@ -25,9 +25,9 @@ Resolution: **the Platform's implementation is the reference.** The UNCRC sample
 | **Disclosure Score (W)** | Per domain, 0.01 to 1. How well the institution makes the domain's risks visible. Maps to W in the Platform. Anchors: 1.00 actively measured and reported; 0.75 measured, not audited; 0.50 acknowledged, not measured; 0.25 mentioned in passing; 0.10 mentioned only incidentally; 0.01 not considered. |
 | **Omission Risk Index (ORI)** | Per domain: H × −log₂(W). Bands: ORI > 1.5 harmful and structurally invisible; ORI > 3.0 effectively erased. |
 | **Omission Exposure** | Per domain: H × (1 − W). The share of the domain's harm potential that is not visible. The Risk Delta aggregates this quantity. (This is the quantity v2.2.1 called the Omission Risk Index.) |
-| **Current Score** | `100 × (1 − mean(W×H))`. **Higher means more harm is being concealed.** It grades the system, not the people it governs. It is not a measure of good governance. |
+| **Current Score** | `100 × (1 − mean(W×H))`. The score as the framework's own visibility shows it. Current and True both read 100 when no harm is in view, so neither is a verdict on its own. For the same True Score, a higher Current Score means more harm is concealed. It grades the system, not the people it governs. |
 | **True Score** | `100 × (1 − mean(H))`. The score if every domain were fully visible. |
-| **Risk Delta** | Current Score − True Score = `100 × mean(H×(1−W))`. The primary verdict. |
+| **Risk Delta** | Current Score − True Score = `100 × mean(H×(1−W))`. The harm that is concealed: the higher the Delta, the more is hidden. The primary verdict. |
 
 The v2.2.1 definition "Domain Score = 100 − (Omission Risk Index × 100), higher = better governance" is **withdrawn**.
 
@@ -80,6 +80,7 @@ The H and W values are the recorded inputs of that run. Who assigned them and fr
 
 | Version | Date | Summary |
 |---|---|---|
+| 2.3.1 | 1 Jan 2027 | Score labels corrected. Current and True Scores both read 100 when no harm is in view; concealment is measured by the Risk Delta. Withdrawn: "Higher means more harm is being concealed" as a reading of the Current Score on its own. No formula, rating or score changed. |
 | 2.3 | 6 Dec 2026 | Platform-alignment amendments. Score direction clarified (Current Score higher = more concealment). ORI defined as H×−log₂(W); H×(1−W) renamed Omission Exposure. Aggregate changed to unweighted means as implemented. H = 0 domains included. Worked UNCRC example added. Withdrawn: "Domain Score … higher = better governance". Divergence found in review and corrected under §4.1/§4.2. |
 
 ## Open items (not changed in v2.3)

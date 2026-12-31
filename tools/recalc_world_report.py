@@ -8,7 +8,7 @@ the fixed numbers in world-report.html.
 The formulas are the Platform's own (omission-platform.html, perDomain and
 aggregate), per Standard v2.3:
   W = max(0.01, w/100), H = h/100
-  Current = 100 * (1 - mean(W*H))      higher = more harm concealed
+  Current = 100 * (1 - mean(W*H))      higher = more harm concealed, for the same True Score
   True    = 100 * (1 - mean(H))
   Delta   = Current - True = 100 * mean(H*(1-W))
   Blind spots = domains with W < 0.3
@@ -98,7 +98,7 @@ def main():
 
     # Overview strip
     sub(r"(<div class=\"ss-val\"[^>]*>)[^<]*(</div>\s*<div class=\"ss-lbl\">Current score</div>\s*<div class=\"ss-sub\">)[^<]*",
-        rf"\g<1>{mc:.1f}\2Harm concealed · higher is worse")
+        rf"\g<1>{mc:.1f}\2As the framework sees it")
     sub(r"(<div class=\"ss-val\"[^>]*>)[^<]*(</div>\s*<div class=\"ss-lbl\">True score</div>\s*<div class=\"ss-sub\">)[^<]*",
         rf"\g<1>{mt:.1f}\2If every domain were visible")
     sub(r"(<div class=\"ss-val\"[^>]*>)[^<]*(</div>\s*<div class=\"ss-lbl\">Risk delta</div>\s*<div class=\"ss-sub\">)[^<]*",
@@ -124,7 +124,7 @@ def main():
         f"Domain ratings from the June 2026 assessment (rated under the \\1). Scores recalculated on Standard v2.3 on 6 December 2026.")
     note = (f"<strong style=\"color:#c83c32;\">Recalculated, not yet re-scanned.</strong> Scores now use the "
             f"<a href=\"https://github.com/sbouel72/omission-platform/blob/main/OMISSION_Standard_v2.3_Amendments.md\" target=\"_blank\" rel=\"noopener\" style=\"color:#d4824a;\">v2.3 Standard ↗</a>, "
-            f"the same formulas as the Platform: a higher Current Score means more harm is concealed. "
+            f"the same formulas as the Platform: for the same True Score, a higher Current Score means more harm is concealed. "
             f"Three entries were removed because the scan read a page header or contents page instead of the document (listed at the end). "
             f"The domain ratings themselves are from June 2026 and have not been re-checked; treat rankings as provisional until the documents are re-scanned. "
             f"(Updated 6 December 2026.)")

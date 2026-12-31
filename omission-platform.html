@@ -454,7 +454,7 @@ function StoryStage({onStart,institution,setInstitution}){
         {[
           {letter:"H",color:"var(--rose)",  title:"Harm potential",   body:"For each of 8 domains: if this domain were completely invisible to your governance, how severe is the worst-case impact on the people affected?"},
           {letter:"W",color:"var(--orange)",title:"Visibility weight", body:"Does your governance currently track, measure, or report this domain? Full measurement = 1.0, completely absent = 0.01."},
-          {letter:"⊕",color:"var(--amber)", title:"Current Score",    body:"100 × (1 − avg(W × H)). Runs backwards: 100 = harm fully concealed, 0 = full visibility. High-harm, low-visibility domains barely register, so a framework that cannot see its harm scores high."},
+          {letter:"⊕",color:"var(--amber)", title:"Current Score",    body:"100 × (1 − avg(W × H)). The score as the framework sees it: 100 means no harm in view. High-harm, low-visibility domains barely register, so for the same True Score a framework that cannot see its harm scores higher."},
           {letter:"△",color:"#E89A5A",      title:"Risk Delta",       body:"Current Score minus True Score, where True Score = 100 × (1 − avg(H)) is the score with every domain fully visible (W = 1). It is the harm your framework cannot see: your hidden liability."},
         ].map(c=><div key={c.letter} className="o-card flex gap-3">
           <div className="w-7 h-7 rounded font-black text-sm flex items-center justify-center flex-shrink-0" style={{background:c.color+"22",color:c.color}}>{c.letter}</div>
@@ -481,7 +481,7 @@ function StoryStage({onStart,institution,setInstitution}){
     </div>
     <div className="mt-4 p-4 rounded-xl text-sm flex gap-3" style={{background:"rgba(224,90,90,.07)",border:"1px solid rgba(224,90,90,.25)",color:"var(--text)"}}>
       <AlertTriangle size={16} style={{color:"var(--rose)",flexShrink:0,marginTop:1}}/>
-      <div><strong style={{color:"var(--rose)"}}>Important: this score works backwards.</strong> A high score means the governance framework is successfully hiding its harm exposure. A low score means it can no longer do so. <strong style={{color:"var(--text)"}}>100/100 is the worst possible outcome for the people the system governs.</strong></div>
+      <div><strong style={{color:"var(--rose)"}}>Important: read this score against the True Score.</strong> Both read 100 when no harm is in view, so a high Current Score alone is not a verdict. <strong style={{color:"var(--text)"}}>The Risk Delta, the gap between them, is the harm the framework conceals.</strong></div>
     </div>
     <div className="mt-8">
       <div className="text-sm font-semibold mb-1" style={{color:"var(--text)"}}>What are you scoring?</div>
@@ -829,7 +829,7 @@ function ScoringExplainer(){
         </div>
         <div className="grid grid-cols-1 gap-2 mb-3">
           {[
-            {label:"Current Score and True Score — read them backwards",color:"var(--orange)",body:"Both run from 0 to 100, where 100 = harm fully concealed and 0 = full visibility. Current Score = 100 × (1 − mean(W × H)), what the framework shows today. True Score = 100 × (1 − mean(H)), what it would show if every domain were fully visible (W = 1)."},
+            {label:"Current Score and True Score — read them together",color:"var(--orange)",body:"Both run from 0 to 100, where 100 means no harm in view. The gap between them is the concealed harm. Current Score = 100 × (1 − mean(W × H)), what the framework shows today. True Score = 100 × (1 − mean(H)), what it would show if every domain were fully visible (W = 1)."},
             {label:"Risk Delta — the verdict number",color:"var(--rose)",body:"Current Score minus True Score: the harm your framework cannot see. Drives the verdict above. Under 10 = low risk. Over 40 = critical. This is the number a hostile reviewer will reach for first."},
             {label:"Omission Risk Index (ORI)",color:"var(--amber)",body:"Penalises domains where harm is high and visibility is near-zero. Uses information theory — one invisible high-harm domain can dominate this figure entirely. Per domain, ORI = H × −log₂(W): above 1.5 = harmful and structurally invisible, above 3.0 = effectively erased. The overall ORI % is the average domain ORI as a share of the maximum possible, −log₂(0.01) ≈ 6.64."},
           ].map(c=><div key={c.label} className="rounded-lg p-3 flex gap-3" style={{background:"var(--bg)",border:`1px solid ${c.color}33`}}>
@@ -854,7 +854,7 @@ function ResultsStage({rows,agg,deepScanMeta}){
 
     {/* Core metrics */}
     <div className="grid grid-cols-2 gap-3 mb-6">
-      <MetricCard label="Current Score"      value={fmt(agg.currentScore,0)}     tone="var(--orange)" tooltip="100 × (1 − mean(W×H)). 100 = harm fully concealed, 0 = full visibility"/>
+      <MetricCard label="Current Score"      value={fmt(agg.currentScore,0)}     tone="var(--orange)" tooltip="100 × (1 − mean(W×H)). 100 = no harm in view; read against the True Score"/>
       <MetricCard label="True Score"         value={fmt(agg.trueScore,0)}        tone="#A78BFA"       tooltip="100 × (1 − mean(H)): the score if every domain were fully visible (W = 1)"/>
       <MetricCard label="Risk Delta"         value={`+${fmt(agg.riskDelta,0)}`}  tone="var(--rose)"   tooltip="Current Score − True Score: the harm the framework cannot see"/>
       <MetricCard label="Blind-spot domains" value={agg.blindSpotCount}          suffix={`/${DOMAINS.length}`} tone="var(--amber)" tooltip={`Domains with W < 0.3`}/>
@@ -876,28 +876,11 @@ function ResultsStage({rows,agg,deepScanMeta}){
       </div>
     </div>
 
-    {/* Score inversion explainer */}
+    {/* How to read the result */}
     <div className="rounded-xl p-4 mb-6" style={{background:"rgba(224,90,90,.06)",border:"1px solid rgba(224,90,90,.25)"}}>
       <div className="text-xs uppercase tracking-widest font-bold mb-3" style={{color:"var(--rose)"}}>Reading your score</div>
-      <div className="grid grid-cols-3 gap-2 mb-3 text-center text-xs font-mono">
-        <div className="rounded-lg p-2" style={{background:"rgba(224,90,90,.12)"}}>
-          <div className="text-lg font-black" style={{color:"var(--rose)"}}>80–100</div>
-          <div style={{color:"var(--muted)"}}>System succeeds</div>
-          <div className="font-bold mt-0.5" style={{color:"var(--rose)"}}>BAD for you</div>
-        </div>
-        <div className="rounded-lg p-2" style={{background:"rgba(240,190,106,.12)"}}>
-          <div className="text-lg font-black" style={{color:"var(--amber)"}}>40–79</div>
-          <div style={{color:"var(--muted)"}}>System cracking</div>
-          <div className="font-bold mt-0.5" style={{color:"var(--amber)"}}>MIXED</div>
-        </div>
-        <div className="rounded-lg p-2" style={{background:"rgba(253,186,116,.12)"}}>
-          <div className="text-lg font-black" style={{color:"var(--orange)"}}>0–39</div>
-          <div style={{color:"var(--muted)"}}>System fails</div>
-          <div className="font-bold mt-0.5" style={{color:"var(--orange)"}}>GOOD for you</div>
-        </div>
-      </div>
       <div className="text-sm" style={{color:"var(--muted)"}}>
-        <strong style={{color:"var(--text)"}}>The Current Score grades the system — not you.</strong> A high score means the governance framework is successfully hiding its harm exposure. A low score means it can no longer do so. The <span style={{color:"var(--rose)"}}>Risk Delta</span> is the number to watch: it measures exactly how much the system is hiding.
+        <strong style={{color:"var(--text)"}}>The Current Score grades the system — not you.</strong> It is not a verdict on its own: a framework where little harm is possible also scores near 100. The <span style={{color:"var(--rose)"}}>Risk Delta</span> is the verdict: it measures the harm the framework conceals, using the bands above.
       </div>
     </div>
 
@@ -1080,10 +1063,6 @@ function ChallengeStage({rows,agg,institution,setInstitution}){
   const[copied,setCopied]=useState(false);
   const exportTxt=()=>{
     const rubricExp=getRubric(agg.currentScore,agg.riskDelta);
-    const scoreInversion=agg.currentScore>=80?"THE SYSTEM IS SUCCEEDING AT HIDING ITS HARM EXPOSURE":agg.currentScore>=40?"THE SYSTEM IS UNDER PRESSURE — SOME HARM IS VISIBLE":"THE SYSTEM CAN NO LONGER HIDE ITS HARM EXPOSURE";
-    const verdictGood=agg.currentScore<40;
-    const verdictMixed=agg.currentScore>=40&&agg.currentScore<80;
-    const outcomeLabel=verdictGood?"GOOD FOR AFFECTED POPULATIONS":verdictMixed?"MIXED — PARTIAL VISIBILITY":"BAD FOR AFFECTED POPULATIONS";
     const bar=(v,max=1,width=20)=>{const filled=Math.round((v/max)*width);return"█".repeat(filled)+"░".repeat(width-filled);};
     const allRows=DOMAINS.map(d=>{const r=rows.find(x=>x.id===d.id)||{W:0,H:0,A:0,name:d.name};return r;});
     const domainLines=allRows.map(r=>{
@@ -1105,7 +1084,7 @@ ${institutionLine}
   SCORE SUMMARY
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-  Current Score  ▸  ${fmt(agg.currentScore,0).padStart(3)} / 100   (100 = harm fully concealed, 0 = full visibility)
+  Current Score  ▸  ${fmt(agg.currentScore,0).padStart(3)} / 100   (100 = no harm in view; read against the True Score)
   True Score     ▸  ${fmt(agg.trueScore,0).padStart(3)} / 100   (if every domain were fully visible, W = 1)
   Risk Delta     ▸  +${fmt(agg.riskDelta,0).padStart(2)}          (what is being hidden)
   Blind Spots    ▸  ${agg.blindSpotCount} / ${DOMAINS.length}          (domains W < 0.3)
@@ -1118,22 +1097,21 @@ ${institutionLine}
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
   The Current Score grades the SYSTEM — not the people it
-  governs. A high score means the framework is successfully
-  concealing its harm exposure. A low score means it cannot.
+  governs. It is not a verdict on its own: a framework where
+  little harm is possible also scores near 100. The Risk Delta
+  is the harm the framework conceals.
 
-  ┌─────────────────────────────────────────────────────┐
-  │  Score  │  For the system       │  For you          │
-  ├─────────┼───────────────────────┼───────────────────┤
-  │  80–100 │  Succeeding           │  BAD — erased     │
-  │  40–79  │  Under pressure       │  MIXED — partial  │
-  │   0–39  │  Failing              │  GOOD — visible   │
-  └─────────────────────────────────────────────────────┘
+  ┌──────────────┬──────────────────────┐
+  │  Risk Delta  │  Concealed harm      │
+  ├──────────────┼──────────────────────┤
+  │  Under 10    │  Low                 │
+  │  10 to 25    │  Moderate            │
+  │  25 to 40    │  High                │
+  │  40 and over │  Critical            │
+  └──────────────┴──────────────────────┘
 
-  THIS SCORE:  ${fmt(agg.currentScore,0)} / 100
-  ┌─────────────────────────────────────────────────────┐
-  │  ${scoreInversion.padEnd(51)}│
-  │  ${outcomeLabel.padEnd(51)}│
-  └─────────────────────────────────────────────────────┘
+  THIS RESULT:  Risk Delta +${fmt(agg.riskDelta,0)}
+  ${rubricExp.label}
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   OMISSION RISK VERDICT
