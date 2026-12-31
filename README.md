@@ -71,14 +71,14 @@ Rate each of the 8 domains yourself:
   | **Harm potential (H)** | How badly the domain could harm the people it governs if it fails (0–1). Anchors: 0 no meaningful impact, 0.25 limited, 0.50 serious, 0.75 severe, 1.00 catastrophic and irreversible. The Standard calls this the *Visibility Deficit* score. |
   | **Visibility (W)** | How well the framework makes the domain's risks visible to decision-makers (0.01–1). Anchors: 1.00 actively measured and reported, 0.75 measured but not audited, 0.50 acknowledged but not measured, 0.25 mentioned in passing, 0.10 mentioned only incidentally, 0.01 not considered. The Standard calls this the *Disclosure Score*. |
   | **Omission Risk Index (ORI)** | Per domain: H × −log₂(W). W is floored at 0.01. ORI > 1.5 = harmful and structurally invisible; ORI > 3.0 = effectively erased. |
-  | **Current Score** | 100 × (1 − mean(W×H)). Runs backwards: **100 = harm fully concealed, 0 = full visibility.** Higher is not better governance. |
+  | **Current Score** | 100 × (1 − mean(W×H)). The score as the framework's own visibility shows it. **Current and True both read 100 when no harm is in view.** For the same True Score, a higher Current Score means more harm is concealed. Higher is not better governance. |
   | **True Score** | 100 × (1 − mean(H)). The same score if every domain were fully visible (W = 1). |
   | **Risk Delta** | Current − True = 100 × mean(H×(1−W)). The harm the framework cannot see, and the verdict. Bands: under 10 low, 10–25 moderate, 25–40 high, 40+ critical. |
   | **ORI %** (overall) | Mean domain ORI as a share of the maximum, −log₂(0.01) ≈ 6.64. |
 
   **Aggregation:** unweighted mean across the eight domains. A domain with H = 0 counts as a domain with no harm; it is not excluded.
 
-  **Reading the Current Score:** it grades the *system*, not the people it governs. It is deliberately inverted relative to a "health score". Compare it with the True Score, and use the Risk Delta as the verdict.
+  **Reading the Current Score:** it grades the *system*, not the people it governs. On its own it is not a verdict: a framework where little harm is possible also scores near 100. Compare it with the True Score, and use the Risk Delta, the concealed harm, as the verdict.
 
   **Equivalent form:** with H̄ = mean(H) and R = Σ(W×H)/Σ(H), True = 100(1−H̄), Current = 100 − (100−True)×R, and Delta = (100−True)(1−R).
 
