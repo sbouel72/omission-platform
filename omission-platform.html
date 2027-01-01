@@ -229,6 +229,7 @@ const STAGES=[
 const PROVIDERS=[
   {
     id:"anthropic",name:"Claude",sub:"Anthropic",placeholder:"sk-ant-…",
+    maxChars:500000,
     defaultModel:"claude-opus-4-6",
     models:[
       {id:"claude-opus-4-6",           label:"claude-opus-4.6 (recommended)"},
@@ -254,10 +255,11 @@ const PROVIDERS=[
   },
   {
     id:"openai",name:"GPT",sub:"OpenAI",placeholder:"sk-proj-… or sk-…",
+    maxChars:300000,
     defaultModel:"gpt-4.1",
     models:[
-      {id:"gpt-4.1",      label:"gpt-4.1 (recommended)"},
-      {id:"gpt-4.1-mini", label:"gpt-4.1-mini (cheaper)"},
+      {id:"gpt-4.1",      label:"gpt-4.1 (recommended)", maxChars:2000000},
+      {id:"gpt-4.1-mini", label:"gpt-4.1-mini (cheaper)", maxChars:2000000},
       {id:"gpt-4o",       label:"gpt-4o"},
       {id:"gpt-4o-mini",  label:"gpt-4o-mini (budget)"},
     ],
@@ -280,6 +282,7 @@ const PROVIDERS=[
   },
   {
     id:"gemini",name:"Gemini",sub:"Google",placeholder:"AIza…",
+    maxChars:2000000,
     defaultModel:"gemini-2.5-flash",
     models:[
       {id:"gemini-3.5-flash",     label:"gemini-3.5-flash (newest)"},
@@ -656,20 +659,28 @@ function DeepScanPanel({onResult,onSkip}){
           setStatusDetail(`Reading ${f.name}…`);
           try{
             txt=await extractPdfText(f,(msg)=>setStatusDetail(msg));
-            if(!txt||txt.trim().length<50)throw new Error("empty");
-          }catch(pdfErr){
-            setStatusDetail(`PDF parse failed for ${f.name} — skipping`);
-            txt=`[PDF could not be read: ${f.name}]`;
-          }
+          }catch(pdfErr){txt="";}
         } else {
           txt=await f.text();
         }
-        textParts.push(`### ${f.name}\n${txt.slice(0,8000)}`);
+        // Never score a document that was not read.
+        if(!txt||!txt.trim()||(isPdf&&txt.trim().length<50)){
+          setError({msg:`Could not read ${f.name} — nothing was scored.`,detail:"Remove the file, or add a text copy of it, then run the scan again."});
+          setStatus("error");return;
+        }
+        textParts.push(`### ${f.name}\n${txt}`);
+      }
+      // The whole text is sent. If it is too big for the model, stop rather than cut it.
+      const docText=textParts.join("\n\n");
+      const limit=provider.models.find(m=>m.id===model)?.maxChars||provider.maxChars;
+      if(docText.length>limit){
+        setError({msg:"Too big to read in full — nothing was scored.",detail:`Your files hold ${docText.length.toLocaleString()} characters. This model's limit here is ${limit.toLocaleString()}.\n\nChoose a model with a higher limit (gpt-4.1 or Gemini), or scan fewer files at a time.`});
+        setStatus("error");return;
       }
       setStatus("calling");setStatusDetail("");
       const domainList=DOMAINS.map(d=>`- ${d.id} (${d.name}): ${d.desc}`).join("\n");
       const sys=`You are a JSON-only scoring API. You output exclusively raw JSON with no explanation, no preamble, no markdown, no code fences.\n\nTask: score the provided governance document against exactly these 8 domain IDs:\n${domainList}\n\nFor each domain assess:\n- H: harm potential float 0.0–1.0 (0=no harm if invisible, 1=catastrophic)\n- W: visibility weight float 0.01–1.0 (0.01=completely absent from governance, 1.0=fully tracked)\n- evidence: string ≤12 words citing specific article or clause\n- confidence: exactly one of: low | medium | high\n\nYour entire response must be this JSON object and nothing else:\n{"domains":{"identity":{"H":0.75,"W":0.5,"evidence":"Article 8 preserves name and nationality","confidence":"high"},"family":{"H":0.75,"W":0.5,"evidence":"...","confidence":"medium"},"culture":{"H":0.5,"W":0.5,"evidence":"...","confidence":"medium"},"information":{"H":0.5,"W":0.5,"evidence":"...","confidence":"medium"},"agency":{"H":0.5,"W":0.5,"evidence":"...","confidence":"medium"},"consent":{"H":0.75,"W":0.25,"evidence":"...","confidence":"medium"},"selfdetermination":{"H":0.5,"W":0.5,"evidence":"...","confidence":"medium"},"memory":{"H":0.5,"W":0.5,"evidence":"...","confidence":"medium"}},"summary":"≤30 words describing overall finding","redFlags":["specific concern 1","specific concern 2"]}\n\nDo not write anything before or after the JSON object.`;
-      const user=`Document to score:\n\n${textParts.join("\n\n").slice(0,12000)}\n\nReturn only the JSON object.`;
+      const user=`Document to score:\n\n${docText}\n\nReturn only the JSON object.`;
       const txt=await provider.call(apiKey,model,sys,user);
       // Extract JSON robustly — strip fences, find first { to last }
       const stripped=txt.replace(/```json|```/g,"").trim();
@@ -736,6 +747,7 @@ function DeepScanPanel({onResult,onSkip}){
         ?<div className="text-sm font-semibold" style={{color:"var(--orange)"}}>{files.length} file{files.length>1?"s":""} ready</div>
         :<div className="text-sm" style={{color:"var(--muted)"}}>Drop documents here, or click to browse</div>}
       <div className="text-xs mt-1" style={{color:"var(--muted2)"}}>.pdf · .txt · .md · .csv · plain-text — scanned PDFs OCR'd automatically</div>
+      <div className="text-xs mt-1" style={{color:"var(--muted2)"}}>The whole text is sent to the AI, so long documents cost more on your API key.</div>
       <input ref={inputRef} type="file" multiple className="hidden" accept=".pdf,.txt,.md,.csv" onChange={e=>setFiles(p=>[...p,...Array.from(e.target.files)])}/>
     </div>
     {files.length>0&&<div className="mt-2 space-y-1.5">
