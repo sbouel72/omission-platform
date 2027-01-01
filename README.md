@@ -15,7 +15,7 @@ No installation. No backend. No data leaves your browser.
 | [index.html](https://github.com/sbouel72/omission-platform/blob/main/index.html) | Landing page — explainer, scored UNCRC sample, methodology overview |
 | [omission-platform-welcome.html](https://github.com/sbouel72/omission-platform/blob/main/omission-platform-welcome.html) | Canonical alias — redirects to index.html |
 | [omission-platform.html](https://github.com/sbouel72/omission-platform/blob/main/omission-platform.html) | Core assessment tool — 7-stage flow, Quick Assessment, Deep Scan AI |
-| [world-report.html](https://github.com/sbouel72/omission-platform/blob/main/world-report.html) | World Report 2026 — compare your score against 31 frameworks across 16 jurisdictions (re-rated January 2027 by one AI rater; provisional, not verified) |
+| [world-report.html](https://github.com/sbouel72/omission-platform/blob/main/world-report.html) | World Report 2026 — compare your score against 29 frameworks across 16 jurisdictions (re-rated January 2027 by one AI rater; provisional, not verified) |
 | [nexus-observatory.html](https://github.com/sbouel72/omission-platform/blob/main/nexus-observatory.html) | Pattern Observatory — systemic domain-level omission rankings across the same 28 scored frameworks |
 
 ---

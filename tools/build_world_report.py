@@ -85,7 +85,6 @@ def main():
     note = ('<strong style="color:#c83c32;">Warning: provisional ratings, not verified.</strong> One rater, an AI (Claude), rated these and no person has checked them. '
             "Visibility was rated from each document's text, mostly by keyword search and reading the matching parts, so &ldquo;omitted&rdquo; means the search found nothing. "
             "Harm was set by type of document, not read from its text. Some entries were read only in part, or use a different document from June (noted on the entry). "
-            "Ireland's Adoption Act 2010 and the UN Convention on the Rights of the Child are each listed twice. "
             "These ratings replace the June 2026 ones, some of which came from web page headers and contents lists.")
     p.sub(r"(<div class=\"hero-note\" role=\"note\"[^>]*>\s*).*?(\s*</div>)", lambda m: m.group(1) + note + m.group(2))
     for cls, val, lab in (("c", f"{mc:.1f}", "current score"), ("h", f"{mt:.1f}", "true score"), ("c", f"+{md:.1f}", "risk delta")):
@@ -157,7 +156,7 @@ def main():
     p.sub(r"(<div class=\"ss-val\">)\d+(</div>\s*<div class=\"ss-lbl\">Frameworks</div>\s*<div class=\"ss-sub\">)[^<]*", rf"\g<1>{n}\g<2>{len(removed)} removed (see note below)")
     p.sub(r"Aggregated from the \d+ domain ratings across the \d+ scored frameworks\.", f"Aggregated from the {n * 8} domain ratings across the {n} scored frameworks.")
     p.sub(r"across \d+ categories: [^.]*\.", f"across {len(cats)} categories: {', '.join(cats)}.")
-    p.sub(r"<div class=\"note\">\d+ entries .*?</div>", lambda m: f'<div class="note">{len(removed)} entries from the June 2026 list are not scored here: scraping artifacts with no policy content, '
+    p.sub(r"<div class=\"note\">\d+ entries .*?</div>", lambda m: f'<div class="note">{len(removed)} entries from the June 2026 list are not scored here: scraping artifacts with no policy content, duplicate entries, '
           "and entries whose June figures showed a negative risk delta, which the scoring formula cannot produce. Removed: " + "; ".join(removed) + ".</div>")
     p.sub(r"Pattern data recalculated [0-9-]+ from", "Pattern data recalculated 2027-01-01 from")
     p.save()

@@ -765,57 +765,6 @@
   }
  },
  {
-  "framework": "ADOPTION ACT 2010",
-  "country": "Ireland",
-  "sector": "Adoption/Child Rights",
-  "summary": "Establishes the legal framework for domestic and intercountry adoptions in Ireland, outlining procedures, consent, eligibility, and adoption registers.",
-  "harm_rule": "adoption",
-  "harm_reason": "Can permanently replace identity, sever family and seal records.",
-  "read_note": "",
-  "domains": {
-   "Identity Continuity": {
-    "h": 100,
-    "w": 50,
-    "evidence": "registers kept; no tracing right in this Act"
-   },
-   "Family Integrity": {
-    "h": 100,
-    "w": 25,
-    "evidence": "limited references to relatives"
-   },
-   "Cultural Continuity": {
-    "h": 100,
-    "w": 1,
-    "evidence": "no provision found"
-   },
-   "Information Rights": {
-    "h": 100,
-    "w": 10,
-    "evidence": "no information right in this Act"
-   },
-   "Agency": {
-    "h": 75,
-    "w": 75,
-    "evidence": "s 19: child's views"
-   },
-   "Consent": {
-    "h": 100,
-    "w": 75,
-    "evidence": "ss 26 onwards: detailed consent rules"
-   },
-   "Self-Determination": {
-    "h": 75,
-    "w": 1,
-    "evidence": "no provision found"
-   },
-   "Memory Preservation": {
-    "h": 100,
-    "w": 50,
-    "evidence": "registers; annual report"
-   }
-  }
- },
- {
   "framework": "Adoption and Children (Scotland) Act 2007",
   "country": "Scotland",
   "sector": "Adoption",
@@ -1067,57 +1016,6 @@
     "h": 75,
     "w": 25,
     "evidence": "Charter (m) belongings; no life-record duty found"
-   }
-  }
- },
- {
-  "framework": "UN Convention on the Rights of the Child",
-  "country": "International",
-  "sector": "Child Rights",
-  "summary": "Foundational international treaty establishing comprehensive human rights for all children, emphasizing protection, development, identity, and family connections.",
-  "harm_rule": "child_treaty",
-  "harm_reason": "Sets the rules for identity and family for all children.",
-  "read_note": "",
-  "domains": {
-   "Identity Continuity": {
-    "h": 100,
-    "w": 75,
-    "evidence": "arts 7, 8: registration, name, identity; art 44 state reporting"
-   },
-   "Family Integrity": {
-    "h": 100,
-    "w": 75,
-    "evidence": "arts 9, 10, 20"
-   },
-   "Cultural Continuity": {
-    "h": 75,
-    "w": 75,
-    "evidence": "arts 20(3), 30"
-   },
-   "Information Rights": {
-    "h": 75,
-    "w": 50,
-    "evidence": "art 9(4): information on absent family; no right to own records"
-   },
-   "Agency": {
-    "h": 75,
-    "w": 75,
-    "evidence": "art 12: right to be heard"
-   },
-   "Consent": {
-    "h": 75,
-    "w": 50,
-    "evidence": "art 21(a): informed consent in adoption"
-   },
-   "Self-Determination": {
-    "h": 75,
-    "w": 10,
-    "evidence": "no provision found for affected groups to shape rules"
-   },
-   "Memory Preservation": {
-    "h": 75,
-    "w": 10,
-    "evidence": "art 8(2) restore identity; no record-keeping duty found"
    }
   }
  },
