@@ -438,8 +438,8 @@
    },
    "Agency": {
     "h": 75,
-    "w": 75,
-    "evidence": "s 1: views, wishes and feelings"
+    "w": 50,
+    "evidence": "s 1: views, wishes and feelings; no monitoring of this duty found in the Act"
    },
    "Consent": {
     "h": 75,
