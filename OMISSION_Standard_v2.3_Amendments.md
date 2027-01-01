@@ -15,7 +15,7 @@ A review of the Standard against the Platform found the two diverged on formula 
 
 Resolution: **the Platform's implementation is the reference.** The UNCRC sample on the landing page (62 / 26 / +36) reproduces exactly from it.
 
-**World Report 2026 data.** The World Report was recalculated with the v2.3 formulas on 6 December 2026 (`tools/recalc_world_report.py`) from its June 2026 domain ratings; three entries with insufficient documents are not scored. The original data is kept in `data/`. The documents have not been re-scanned and the ratings have not been re-checked, so treat rankings as provisional.
+**World Report 2026 data.** In January 2027 the World Report's documents were re-rated on the v2.3 scale by one AI rater (Claude), replacing the June 2026 ratings (`data/world-report-2027-01-rerating.json`, built with `tools/build_world_report.py`). The June data is kept in `data/`. No person has checked the new ratings, so treat them as provisional.
 
 ## §2.1 Scoring outputs (replacement)
 

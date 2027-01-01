@@ -15,7 +15,7 @@ No installation. No backend. No data leaves your browser.
 | [index.html](https://github.com/sbouel72/omission-platform/blob/main/index.html) | Landing page — explainer, scored UNCRC sample, methodology overview |
 | [omission-platform-welcome.html](https://github.com/sbouel72/omission-platform/blob/main/omission-platform-welcome.html) | Canonical alias — redirects to index.html |
 | [omission-platform.html](https://github.com/sbouel72/omission-platform/blob/main/omission-platform.html) | Core assessment tool — 7-stage flow, Quick Assessment, Deep Scan AI |
-| [world-report.html](https://github.com/sbouel72/omission-platform/blob/main/world-report.html) | World Report 2026 — compare your score against 28 frameworks across 13 jurisdictions (recalculated on v2.3; three insufficient documents not scored) |
+| [world-report.html](https://github.com/sbouel72/omission-platform/blob/main/world-report.html) | World Report 2026 — compare your score against 31 frameworks across 16 jurisdictions (re-rated January 2027 by one AI rater; provisional, not verified) |
 | [nexus-observatory.html](https://github.com/sbouel72/omission-platform/blob/main/nexus-observatory.html) | Pattern Observatory — systemic domain-level omission rankings across the same 28 scored frameworks |
 
 ---
@@ -31,7 +31,7 @@ The **OMISSION Standard** is the theoretical and operational backbone of this Pl
 | v2.2 | Superseded | [OMISSION_Standard_v2.2.pdf](./OMISSION_Standard_v2.2.pdf) |
 | v2.1 | Superseded | [OMISSION_Standard_v2.1.pdf](./OMISSION_Standard_v2.1.pdf) |
 
-**v2.3:** the Platform is renamed 2.3 to match the Standard; its scoring code is unchanged from 2.2.1. The Standard v2.3 aligns the Standard's scoring text with the Platform's implemented formulas. No Platform scoring code changed; the landing-page UNCRC example reproduces exactly. The World Report was recalculated on the v2.3 scale on 6 December 2026 from its June 2026 domain ratings (`tools/recalc_world_report.py`; original data in `data/`). Three entries whose scans read only a header or contents page are listed as not scored. The documents have not yet been re-scanned. See the amendments file.
+**v2.3:** the Platform is renamed 2.3 to match the Standard; its scoring code is unchanged from 2.2.1. The Standard v2.3 aligns the Standard's scoring text with the Platform's implemented formulas. No Platform scoring code changed; the landing-page UNCRC example reproduces exactly. The World Report and Observatory were re-rated from the documents in January 2027 by one AI rater (Claude); the ratings are provisional and no person has checked them (`data/world-report-2027-01-rerating.json`, built with `tools/build_world_report.py`; the June 2026 data is kept in `data/`). See the amendments file.
 
 **v2.2.1 patch notes:** Aggregate weighting formula made explicit for non-Platform auditors. Platform sync protocol now names the responsible maintainer and notification mechanism.
 

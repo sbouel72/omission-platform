@@ -1,0 +1,1583 @@
+[
+ {
+  "framework": "Truth and Reconciliation Commission",
+  "country": "South Korea",
+  "sector": "Human Rights / Historical Justice",
+  "summary": "South Korean law establishing an independent commission to uncover the truth about past human rights abuses.",
+  "harm_rule": "redress",
+  "harm_reason": "Concerns past removal or institutional abuse, where loss can be permanent.",
+  "read_note": "governing Act, not the web header June read",
+  "domains": {
+   "Identity Continuity": {
+    "h": 100,
+    "w": 50,
+    "evidence": "Art 52: family relations registers can be created or corrected"
+   },
+   "Family Integrity": {
+    "h": 100,
+    "w": 25,
+    "evidence": "Surviving family members named as rights holders; family bonds themselves not addressed"
+   },
+   "Cultural Continuity": {
+    "h": 75,
+    "w": 10,
+    "evidence": "Overseas Koreans history only; no culture or language provision found"
+   },
+   "Information Rights": {
+    "h": 100,
+    "w": 75,
+    "evidence": "Arts 14, 39, 43: open proceedings, published decisions, reports twice a year; no access right to own file found"
+   },
+   "Agency": {
+    "h": 75,
+    "w": 50,
+    "evidence": "Arts 3, 38: right to apply, give opinions and object"
+   },
+   "Consent": {
+    "h": 75,
+    "w": 10,
+    "evidence": "Consent appears only incidentally (e.g. taking an oath)"
+   },
+   "Self-Determination": {
+    "h": 75,
+    "w": 50,
+    "evidence": "Art 18: public forum with members recommended by harmed persons’ organisations"
+   },
+   "Memory Preservation": {
+    "h": 100,
+    "w": 75,
+    "evidence": "Truth-finding, preserved minutes, preserved remains, comprehensive report"
+   }
+  }
+ },
+ {
+  "framework": "Jeugdwet",
+  "country": "Netherlands",
+  "sector": "Child Rights",
+  "summary": "The Dutch Youth Act, governing youth care, child protection and youth rehabilitation.",
+  "harm_rule": "care",
+  "harm_reason": "Can remove children and restrict contact: severe and hard to reverse.",
+  "read_note": "",
+  "domains": {
+   "Identity Continuity": {
+    "h": 75,
+    "w": 10,
+    "evidence": "Citizen service number used for identification; nothing found on origins or ancestry"
+   },
+   "Family Integrity": {
+    "h": 75,
+    "w": 50,
+    "evidence": "Art 2.1 and definitions: family group plan"
+   },
+   "Cultural Continuity": {
+    "h": 75,
+    "w": 50,
+    "evidence": "Art 4.1.1 and ch. 2: religion, belief and cultural background must be taken into account"
+   },
+   "Information Rights": {
+    "h": 75,
+    "w": 50,
+    "evidence": "Art 7.3.10: access to and copy of own file"
+   },
+   "Agency": {
+    "h": 75,
+    "w": 75,
+    "evidence": "Confidential adviser, complaints committee, client councils, annual compliance report"
+   },
+   "Consent": {
+    "h": 75,
+    "w": 50,
+    "evidence": "Art 7.3.4: consent rules by age"
+   },
+   "Self-Determination": {
+    "h": 75,
+    "w": 50,
+    "evidence": "Arts 4.2.4, 4.2.5: client participation and foster-parent council"
+   },
+   "Memory Preservation": {
+    "h": 75,
+    "w": 50,
+    "evidence": "Arts 7.3.8, 7.3.9: keep file 20 years; destroy on request"
+   }
+  }
+ },
+ {
+  "framework": "Family Law Act 1975",
+  "country": "Australia",
+  "sector": "Family Law",
+  "summary": "Establishes the legal framework for marriage, divorce, separation, and related matters concerning children and property in Australia.",
+  "harm_rule": "private",
+  "harm_reason": "Decides parentage, residence and contact between family members.",
+  "read_note": "first of the two volumes searched; the second was not",
+  "domains": {
+   "Identity Continuity": {
+    "h": 75,
+    "w": 50,
+    "evidence": "parentage presumptions and testing"
+   },
+   "Family Integrity": {
+    "h": 75,
+    "w": 75,
+    "evidence": "ss 60B, 60CC: relationships and contact"
+   },
+   "Cultural Continuity": {
+    "h": 75,
+    "w": 75,
+    "evidence": "right to enjoy Aboriginal and Torres Strait Islander culture"
+   },
+   "Information Rights": {
+    "h": 50,
+    "w": 10,
+    "evidence": "no information right for children found"
+   },
+   "Agency": {
+    "h": 75,
+    "w": 75,
+    "evidence": "ss 60CC, 60CD views; s 68L independent lawyer"
+   },
+   "Consent": {
+    "h": 50,
+    "w": 25,
+    "evidence": "consent orders and conception consent only"
+   },
+   "Self-Determination": {
+    "h": 50,
+    "w": 10,
+    "evidence": "no provision for affected groups to shape rules"
+   },
+   "Memory Preservation": {
+    "h": 50,
+    "w": 10,
+    "evidence": "central records of decrees only"
+   }
+  }
+ },
+ {
+  "framework": "Children, Youth and Families Act 2005",
+  "country": "Victoria, Australia",
+  "sector": "Child Protection and Family Services",
+  "summary": "Governs legal frameworks for child protection, youth justice, and family support services in Victoria.",
+  "harm_rule": "care",
+  "harm_reason": "Can remove children and restrict contact: severe and hard to reverse.",
+  "read_note": "",
+  "domains": {
+   "Identity Continuity": {
+    "h": 75,
+    "w": 50,
+    "evidence": "ss 176, 3: cultural plan protects cultural identity; no birth-record provision found"
+   },
+   "Family Integrity": {
+    "h": 75,
+    "w": 50,
+    "evidence": "s 10: contact with family and placing siblings together"
+   },
+   "Cultural Continuity": {
+    "h": 75,
+    "w": 50,
+    "evidence": "ss 13, 176: Aboriginal Child Placement Principle, cultural plans"
+   },
+   "Information Rights": {
+    "h": 75,
+    "w": 25,
+    "evidence": "No general right for a child or care leaver to their own file found"
+   },
+   "Agency": {
+    "h": 75,
+    "w": 50,
+    "evidence": "s 10: views and wishes; participation principles"
+   },
+   "Consent": {
+    "h": 75,
+    "w": 25,
+    "evidence": "s 7E: free, prior and informed consent is for Aboriginal-led services; the child's consent is limited"
+   },
+   "Self-Determination": {
+    "h": 75,
+    "w": 50,
+    "evidence": "ss 7E, 14: Aboriginal right to take part in design and decisions"
+   },
+   "Memory Preservation": {
+    "h": 75,
+    "w": 25,
+    "evidence": "ss 39, 188: records of reports kept; no duty found to keep a child’s life history"
+   }
+  }
+ },
+ {
+  "framework": "Children Act 1989",
+  "country": "United Kingdom",
+  "sector": "Child Rights/Adoption/Social Care",
+  "summary": "Reforms the law relating to children, establishing local authority services for children in need, and regulating fostering, child minding, day care, and adoption.",
+  "harm_rule": "care",
+  "harm_reason": "Can remove children and restrict contact: severe and hard to reverse.",
+  "read_note": "",
+  "domains": {
+   "Identity Continuity": {
+    "h": 75,
+    "w": 10,
+    "evidence": "no identity or birth-record provision found"
+   },
+   "Family Integrity": {
+    "h": 75,
+    "w": 75,
+    "evidence": "s 34 contact; sibling placement; reviews s 26"
+   },
+   "Cultural Continuity": {
+    "h": 75,
+    "w": 50,
+    "evidence": "s 22(5): religion, race, culture, language"
+   },
+   "Information Rights": {
+    "h": 75,
+    "w": 10,
+    "evidence": "no right to own file found"
+   },
+   "Agency": {
+    "h": 75,
+    "w": 75,
+    "evidence": "s 22(4) wishes; s 26 representations"
+   },
+   "Consent": {
+    "h": 75,
+    "w": 50,
+    "evidence": "child may refuse examination (ss 38, 43)"
+   },
+   "Self-Determination": {
+    "h": 75,
+    "w": 10,
+    "evidence": "consultation with authorities only"
+   },
+   "Memory Preservation": {
+    "h": 75,
+    "w": 10,
+    "evidence": "no record-keeping duty for care histories found"
+   }
+  }
+ },
+ {
+  "framework": "HumanAbility Workforce Plan 2025",
+  "country": "Australia",
+  "sector": "Care and Support Services",
+  "summary": "Outlines HumanAbility's 2025 workforce plan for Australia's care and support industries, addressing challenges in skills, training, and sustainability.",
+  "harm_rule": "workforce",
+  "harm_reason": "Shapes services but makes no decision about any person.",
+  "read_note": "",
+  "domains": {
+   "Identity Continuity": {
+    "h": 25,
+    "w": 10,
+    "evidence": "identity mentioned incidentally"
+   },
+   "Family Integrity": {
+    "h": 25,
+    "w": 10,
+    "evidence": "families mentioned incidentally"
+   },
+   "Cultural Continuity": {
+    "h": 50,
+    "w": 50,
+    "evidence": "First Nations and cultural safety named"
+   },
+   "Information Rights": {
+    "h": 25,
+    "w": 10,
+    "evidence": "information sharing and privacy incidental"
+   },
+   "Agency": {
+    "h": 50,
+    "w": 25,
+    "evidence": "consumer voice in passing"
+   },
+   "Consent": {
+    "h": 50,
+    "w": 1,
+    "evidence": "consent not mentioned"
+   },
+   "Self-Determination": {
+    "h": 50,
+    "w": 50,
+    "evidence": "co-design and First Nations partnership"
+   },
+   "Memory Preservation": {
+    "h": 25,
+    "w": 1,
+    "evidence": "not considered"
+   }
+  }
+ },
+ {
+  "framework": "HumanAbility Workforce Plan 2024",
+  "country": "Australia",
+  "sector": "Care and Support Services",
+  "summary": "Outlines strategies to address workforce shortages and skills gaps across Australia's aged care, disability support, and health sectors.",
+  "harm_rule": "workforce",
+  "harm_reason": "Shapes services but makes no decision about any person.",
+  "read_note": "",
+  "domains": {
+   "Identity Continuity": {
+    "h": 25,
+    "w": 1,
+    "evidence": "not mentioned"
+   },
+   "Family Integrity": {
+    "h": 25,
+    "w": 10,
+    "evidence": "incidental"
+   },
+   "Cultural Continuity": {
+    "h": 50,
+    "w": 50,
+    "evidence": "First Nations, Closing the Gap"
+   },
+   "Information Rights": {
+    "h": 25,
+    "w": 1,
+    "evidence": "not mentioned"
+   },
+   "Agency": {
+    "h": 50,
+    "w": 10,
+    "evidence": "incidental"
+   },
+   "Consent": {
+    "h": 50,
+    "w": 1,
+    "evidence": "not mentioned"
+   },
+   "Self-Determination": {
+    "h": 50,
+    "w": 25,
+    "evidence": "co-design with industry"
+   },
+   "Memory Preservation": {
+    "h": 25,
+    "w": 1,
+    "evidence": "not considered"
+   }
+  }
+ },
+ {
+  "framework": "Commission to Inquire into Child Abuse",
+  "country": "Ireland",
+  "sector": "Child Rights",
+  "summary": "Irish inquiry into abuse of children in institutions (the Ryan Report).",
+  "harm_rule": "redress",
+  "harm_reason": "Concerns past removal or institutional abuse, where loss can be permanent.",
+  "read_note": "Ryan Report executive summary, not the web page June read",
+  "domains": {
+   "Identity Continuity": {
+    "h": 100,
+    "w": 50,
+    "evidence": "identity loss; recs 5, 20"
+   },
+   "Family Integrity": {
+    "h": 100,
+    "w": 50,
+    "evidence": "rec 19: family contact"
+   },
+   "Cultural Continuity": {
+    "h": 75,
+    "w": 1,
+    "evidence": "not considered in summary"
+   },
+   "Information Rights": {
+    "h": 100,
+    "w": 50,
+    "evidence": "rec 5: access to personal documents"
+   },
+   "Agency": {
+    "h": 75,
+    "w": 50,
+    "evidence": "recs 14, 18: concerns and consultation"
+   },
+   "Consent": {
+    "h": 75,
+    "w": 1,
+    "evidence": "not considered"
+   },
+   "Self-Determination": {
+    "h": 75,
+    "w": 25,
+    "evidence": "rec 18: former residents consulted"
+   },
+   "Memory Preservation": {
+    "h": 100,
+    "w": 50,
+    "evidence": "rec 20: records; rec 2: memorial"
+   }
+  }
+ },
+ {
+  "framework": "Children and Social Work Act 2017",
+  "country": "United Kingdom (England)",
+  "sector": "Child Rights/Looked After Children/Care Leavers",
+  "summary": "Establishes corporate parenting principles for English local authorities to promote the well-being and agency of looked-after children and care leavers.",
+  "harm_rule": "care",
+  "harm_reason": "Can remove children and restrict contact: severe and hard to reverse.",
+  "read_note": "",
+  "domains": {
+   "Identity Continuity": {
+    "h": 75,
+    "w": 1,
+    "evidence": "no provision found"
+   },
+   "Family Integrity": {
+    "h": 75,
+    "w": 10,
+    "evidence": "family mentioned only incidentally"
+   },
+   "Cultural Continuity": {
+    "h": 75,
+    "w": 1,
+    "evidence": "no provision found"
+   },
+   "Information Rights": {
+    "h": 75,
+    "w": 1,
+    "evidence": "no provision found"
+   },
+   "Agency": {
+    "h": 75,
+    "w": 75,
+    "evidence": "s 1: views, wishes and feelings"
+   },
+   "Consent": {
+    "h": 75,
+    "w": 1,
+    "evidence": "no consent provision for children found"
+   },
+   "Self-Determination": {
+    "h": 75,
+    "w": 25,
+    "evidence": "consultation before regulations"
+   },
+   "Memory Preservation": {
+    "h": 75,
+    "w": 1,
+    "evidence": "no provision found"
+   }
+  }
+ },
+ {
+  "framework": "ICESCR",
+  "country": "International",
+  "sector": "Human Rights",
+  "summary": "Establishes the universal recognition and progressive realization of economic, social, and cultural rights, emphasizing non-discrimination and self-determination.",
+  "harm_rule": "general_treaty",
+  "harm_reason": "Broad rights for the whole population.",
+  "read_note": "",
+  "domains": {
+   "Identity Continuity": {
+    "h": 75,
+    "w": 10,
+    "evidence": "parentage mentioned only as a non-discrimination ground"
+   },
+   "Family Integrity": {
+    "h": 75,
+    "w": 50,
+    "evidence": "art 10"
+   },
+   "Cultural Continuity": {
+    "h": 75,
+    "w": 75,
+    "evidence": "art 15; arts 16-17 reporting"
+   },
+   "Information Rights": {
+    "h": 75,
+    "w": 1,
+    "evidence": "no provision found"
+   },
+   "Agency": {
+    "h": 75,
+    "w": 10,
+    "evidence": "participation only in passing (art 13)"
+   },
+   "Consent": {
+    "h": 75,
+    "w": 10,
+    "evidence": "consent only for marriage and cooperation"
+   },
+   "Self-Determination": {
+    "h": 75,
+    "w": 75,
+    "evidence": "art 1"
+   },
+   "Memory Preservation": {
+    "h": 50,
+    "w": 1,
+    "evidence": "no provision found"
+   }
+  }
+ },
+ {
+  "framework": "SGB 8 - Kinder- und Jugendhilfe",
+  "country": "Germany",
+  "sector": "Child Rights/Youth Welfare",
+  "summary": "Book VIII of the German Social Code, the legal framework for child and youth welfare services.",
+  "harm_rule": "care",
+  "harm_reason": "Can remove children and restrict contact: severe and hard to reverse.",
+  "read_note": "",
+  "domains": {
+   "Identity Continuity": {
+    "h": 75,
+    "w": 25,
+    "evidence": "custody register and birth data only"
+   },
+   "Family Integrity": {
+    "h": 75,
+    "w": 75,
+    "evidence": "ss 36, 37: family of origin, contact"
+   },
+   "Cultural Continuity": {
+    "h": 75,
+    "w": 50,
+    "evidence": "s 9: religion, social and cultural needs"
+   },
+   "Information Rights": {
+    "h": 75,
+    "w": 75,
+    "evidence": "s 9b: access to own files"
+   },
+   "Agency": {
+    "h": 75,
+    "w": 75,
+    "evidence": "ss 8, 9a: participation, ombuds offices"
+   },
+   "Consent": {
+    "h": 75,
+    "w": 25,
+    "evidence": "limited consent rules"
+   },
+   "Self-Determination": {
+    "h": 75,
+    "w": 75,
+    "evidence": "s 4a self-advocacy groups"
+   },
+   "Memory Preservation": {
+    "h": 75,
+    "w": 75,
+    "evidence": "s 9b: files kept 70 years"
+   }
+  }
+ },
+ {
+  "framework": "Convention on the Rights of the Child",
+  "country": "International",
+  "sector": "Child Rights",
+  "summary": "Comprehensive framework for the protection and promotion of civil, political, economic, social, and cultural rights of all children.",
+  "harm_rule": "child_treaty",
+  "harm_reason": "Sets the rules for identity and family for all children.",
+  "read_note": "",
+  "domains": {
+   "Identity Continuity": {
+    "h": 100,
+    "w": 75,
+    "evidence": "arts 7, 8: registration, name, identity; art 44 state reporting"
+   },
+   "Family Integrity": {
+    "h": 100,
+    "w": 75,
+    "evidence": "arts 9, 10, 20"
+   },
+   "Cultural Continuity": {
+    "h": 75,
+    "w": 75,
+    "evidence": "arts 20(3), 30"
+   },
+   "Information Rights": {
+    "h": 75,
+    "w": 50,
+    "evidence": "art 9(4): information on absent family; no right to own records"
+   },
+   "Agency": {
+    "h": 75,
+    "w": 75,
+    "evidence": "art 12: right to be heard"
+   },
+   "Consent": {
+    "h": 75,
+    "w": 50,
+    "evidence": "art 21(a): informed consent in adoption"
+   },
+   "Self-Determination": {
+    "h": 75,
+    "w": 10,
+    "evidence": "no provision found for affected groups to shape rules"
+   },
+   "Memory Preservation": {
+    "h": 75,
+    "w": 10,
+    "evidence": "art 8(2) restore identity; no record-keeping duty found"
+   }
+  }
+ },
+ {
+  "framework": "Preventing Sex Trafficking and Strengthening Families Act",
+  "country": "United States of America",
+  "sector": "Child Rights/Adoption/Foster Care",
+  "summary": "Aims to prevent sex trafficking of children in foster care, improve adoption incentives, and enhance international child support recovery.",
+  "harm_rule": "care",
+  "harm_reason": "Can remove children and restrict contact: severe and hard to reverse.",
+  "read_note": "",
+  "domains": {
+   "Identity Continuity": {
+    "h": 75,
+    "w": 75,
+    "evidence": "s 114: birth certificate and documents"
+   },
+   "Family Integrity": {
+    "h": 75,
+    "w": 75,
+    "evidence": "sibling notice and placement; data reporting"
+   },
+   "Cultural Continuity": {
+    "h": 75,
+    "w": 25,
+    "evidence": "cultural activities mentioned"
+   },
+   "Information Rights": {
+    "h": 75,
+    "w": 25,
+    "evidence": "limited information to youth"
+   },
+   "Agency": {
+    "h": 75,
+    "w": 75,
+    "evidence": "youth take part in case planning"
+   },
+   "Consent": {
+    "h": 75,
+    "w": 10,
+    "evidence": "no consent rules for youth found"
+   },
+   "Self-Determination": {
+    "h": 75,
+    "w": 25,
+    "evidence": "tribal consultation in places"
+   },
+   "Memory Preservation": {
+    "h": 75,
+    "w": 10,
+    "evidence": "no record-keeping duty found"
+   }
+  }
+ },
+ {
+  "framework": "CRC General Comment No. 11 on Indigenous Children",
+  "country": "International (UN)",
+  "sector": "Child Rights/Indigenous Rights",
+  "summary": "Guidance to States on implementing CRC obligations for indigenous children, emphasizing cultural, religious, and linguistic rights.",
+  "harm_rule": "indigenous_care",
+  "harm_reason": "Care powers over Indigenous children: culture and community control can be lost for good.",
+  "read_note": "",
+  "domains": {
+   "Identity Continuity": {
+    "h": 75,
+    "w": 75,
+    "evidence": "paras 41-45"
+   },
+   "Family Integrity": {
+    "h": 75,
+    "w": 75,
+    "evidence": "paras 46-48: data on family situation"
+   },
+   "Cultural Continuity": {
+    "h": 100,
+    "w": 75,
+    "evidence": "art 30 focus; periodic reporting"
+   },
+   "Information Rights": {
+    "h": 75,
+    "w": 25,
+    "evidence": "information to communities only"
+   },
+   "Agency": {
+    "h": 75,
+    "w": 75,
+    "evidence": "right to be heard; consultation"
+   },
+   "Consent": {
+    "h": 75,
+    "w": 1,
+    "evidence": "no consent provision found"
+   },
+   "Self-Determination": {
+    "h": 100,
+    "w": 50,
+    "evidence": "consultation with communities"
+   },
+   "Memory Preservation": {
+    "h": 75,
+    "w": 10,
+    "evidence": "data collection only; no record keeping found"
+   }
+  }
+ },
+ {
+  "framework": "Hague Intercountry Adoption Convention",
+  "country": "International",
+  "sector": "Child Rights/Adoption",
+  "summary": "Establishes safeguards and cooperation for intercountry adoptions to ensure they are in the child's best interests and prevent illicit practices.",
+  "harm_rule": "adoption",
+  "harm_reason": "Can permanently replace identity, sever family and seal records.",
+  "read_note": "",
+  "domains": {
+   "Identity Continuity": {
+    "h": 100,
+    "w": 75,
+    "evidence": "art 30: origin information preserved; art 42 operation reviews"
+   },
+   "Family Integrity": {
+    "h": 100,
+    "w": 50,
+    "evidence": "arts 4(b), 16, 29"
+   },
+   "Cultural Continuity": {
+    "h": 100,
+    "w": 50,
+    "evidence": "art 16(1)(b)"
+   },
+   "Information Rights": {
+    "h": 100,
+    "w": 75,
+    "evidence": "art 30(2): child access"
+   },
+   "Agency": {
+    "h": 75,
+    "w": 50,
+    "evidence": "art 4(d): wishes considered"
+   },
+   "Consent": {
+    "h": 100,
+    "w": 75,
+    "evidence": "art 4(c), (d): informed, written, unpaid consent"
+   },
+   "Self-Determination": {
+    "h": 75,
+    "w": 1,
+    "evidence": "no provision found"
+   },
+   "Memory Preservation": {
+    "h": 100,
+    "w": 75,
+    "evidence": "art 30(1): preservation duty"
+   }
+  }
+ },
+ {
+  "framework": "ADOPTION ACT 2010",
+  "country": "Ireland",
+  "sector": "Adoption/Child Rights",
+  "summary": "Establishes the legal framework for domestic and intercountry adoptions in Ireland, outlining procedures, consent, eligibility, and adoption registers.",
+  "harm_rule": "adoption",
+  "harm_reason": "Can permanently replace identity, sever family and seal records.",
+  "read_note": "",
+  "domains": {
+   "Identity Continuity": {
+    "h": 100,
+    "w": 50,
+    "evidence": "registers kept; no tracing right in this Act"
+   },
+   "Family Integrity": {
+    "h": 100,
+    "w": 25,
+    "evidence": "limited references to relatives"
+   },
+   "Cultural Continuity": {
+    "h": 100,
+    "w": 1,
+    "evidence": "no provision found"
+   },
+   "Information Rights": {
+    "h": 100,
+    "w": 10,
+    "evidence": "no information right in this Act"
+   },
+   "Agency": {
+    "h": 75,
+    "w": 75,
+    "evidence": "s 19: child's views"
+   },
+   "Consent": {
+    "h": 100,
+    "w": 75,
+    "evidence": "ss 26 onwards: detailed consent rules"
+   },
+   "Self-Determination": {
+    "h": 75,
+    "w": 1,
+    "evidence": "no provision found"
+   },
+   "Memory Preservation": {
+    "h": 100,
+    "w": 50,
+    "evidence": "registers; annual report"
+   }
+  }
+ },
+ {
+  "framework": "Adoption and Children (Scotland) Act 2007",
+  "country": "Scotland",
+  "sector": "Adoption",
+  "summary": "Restates and amends adoption law in Scotland, establishing services and legal frameworks for adoption and permanence orders.",
+  "harm_rule": "adoption",
+  "harm_reason": "Can permanently replace identity, sever family and seal records.",
+  "read_note": "",
+  "domains": {
+   "Identity Continuity": {
+    "h": 100,
+    "w": 75,
+    "evidence": "sch 1: traceable link to birth entry"
+   },
+   "Family Integrity": {
+    "h": 100,
+    "w": 50,
+    "evidence": "s 14 relatives and contact"
+   },
+   "Cultural Continuity": {
+    "h": 100,
+    "w": 50,
+    "evidence": "s 14: religion, race, culture, language"
+   },
+   "Information Rights": {
+    "h": 100,
+    "w": 50,
+    "evidence": "adoption records and disclosure rules"
+   },
+   "Agency": {
+    "h": 75,
+    "w": 75,
+    "evidence": "s 14 child's views"
+   },
+   "Consent": {
+    "h": 100,
+    "w": 75,
+    "evidence": "ss 31-32; child 12+ must consent"
+   },
+   "Self-Determination": {
+    "h": 75,
+    "w": 1,
+    "evidence": "no provision found"
+   },
+   "Memory Preservation": {
+    "h": 100,
+    "w": 50,
+    "evidence": "adoption records; register information retained"
+   }
+  }
+ },
+ {
+  "framework": "Adoption Act 2010",
+  "country": "Ireland",
+  "sector": "Adoption",
+  "summary": "Establishes the legal framework for adoptions in Ireland, including placement procedures, consent, eligibility, and adoption registers.",
+  "harm_rule": "adoption",
+  "harm_reason": "Can permanently replace identity, sever family and seal records.",
+  "read_note": "",
+  "domains": {
+   "Identity Continuity": {
+    "h": 100,
+    "w": 50,
+    "evidence": "registers kept; no tracing right in this Act"
+   },
+   "Family Integrity": {
+    "h": 100,
+    "w": 25,
+    "evidence": "limited references to relatives"
+   },
+   "Cultural Continuity": {
+    "h": 100,
+    "w": 1,
+    "evidence": "no provision found"
+   },
+   "Information Rights": {
+    "h": 100,
+    "w": 10,
+    "evidence": "no information right in this Act"
+   },
+   "Agency": {
+    "h": 75,
+    "w": 75,
+    "evidence": "s 19: child's views"
+   },
+   "Consent": {
+    "h": 100,
+    "w": 75,
+    "evidence": "ss 26 onwards: detailed consent rules"
+   },
+   "Self-Determination": {
+    "h": 75,
+    "w": 1,
+    "evidence": "no provision found"
+   },
+   "Memory Preservation": {
+    "h": 100,
+    "w": 50,
+    "evidence": "registers; annual report"
+   }
+  }
+ },
+ {
+  "framework": "Adoption and Children Act 2002",
+  "country": "United Kingdom",
+  "sector": "Adoption",
+  "summary": "Restates adoption law in the UK, establishing the child's welfare throughout their life as the paramount consideration.",
+  "harm_rule": "adoption",
+  "harm_reason": "Can permanently replace identity, sever family and seal records.",
+  "read_note": "",
+  "domains": {
+   "Identity Continuity": {
+    "h": 100,
+    "w": 75,
+    "evidence": "ss 60, 77-79: adopted adults and birth records"
+   },
+   "Family Integrity": {
+    "h": 100,
+    "w": 75,
+    "evidence": "ss 26-27 contact; s 80 contact register"
+   },
+   "Cultural Continuity": {
+    "h": 100,
+    "w": 50,
+    "evidence": "s 1(5)"
+   },
+   "Information Rights": {
+    "h": 100,
+    "w": 75,
+    "evidence": "ss 56-65 disclosure of information"
+   },
+   "Agency": {
+    "h": 75,
+    "w": 75,
+    "evidence": "s 1(4) wishes and feelings"
+   },
+   "Consent": {
+    "h": 100,
+    "w": 75,
+    "evidence": "ss 19, 47, 52"
+   },
+   "Self-Determination": {
+    "h": 75,
+    "w": 10,
+    "evidence": "consultation with the Assembly only"
+   },
+   "Memory Preservation": {
+    "h": 100,
+    "w": 50,
+    "evidence": "s 56: information to be kept; registers"
+   }
+  }
+ },
+ {
+  "framework": "Adoption Act",
+  "country": "British Columbia, Canada",
+  "sector": "Adoption/Child Rights",
+  "summary": "Legal framework for adoption in British Columbia, focusing on placement, consent, and the best interests of the child, including Indigenous children.",
+  "harm_rule": "adoption",
+  "harm_reason": "Can permanently replace identity, sever family and seal records.",
+  "read_note": "",
+  "domains": {
+   "Identity Continuity": {
+    "h": 100,
+    "w": 75,
+    "evidence": "birth registration; Part 5 disclosure"
+   },
+   "Family Integrity": {
+    "h": 100,
+    "w": 75,
+    "evidence": "ss 59-60 openness agreements"
+   },
+   "Cultural Continuity": {
+    "h": 100,
+    "w": 75,
+    "evidence": "Indigenous cultural identity and connections"
+   },
+   "Information Rights": {
+    "h": 100,
+    "w": 75,
+    "evidence": "Part 5 openness and disclosure"
+   },
+   "Agency": {
+    "h": 75,
+    "w": 75,
+    "evidence": "child's views and preferences"
+   },
+   "Consent": {
+    "h": 100,
+    "w": 75,
+    "evidence": "detailed consent rules"
+   },
+   "Self-Determination": {
+    "h": 75,
+    "w": 50,
+    "evidence": "Indigenous representatives designated and notified"
+   },
+   "Memory Preservation": {
+    "h": 100,
+    "w": 50,
+    "evidence": "medical and social history preserved"
+   }
+  }
+ },
+ {
+  "framework": "Child Protection Act 1999",
+  "country": "Australia",
+  "sector": "Child Rights/Adoption",
+  "summary": "Legislative framework for child protection in Queensland — identifying, assessing, and responding to harm or risk of harm to children.",
+  "harm_rule": "indigenous_care",
+  "harm_reason": "Care powers over Indigenous children: culture and community control can be lost for good.",
+  "read_note": "",
+  "domains": {
+   "Identity Continuity": {
+    "h": 75,
+    "w": 75,
+    "evidence": "Charter (h): identity"
+   },
+   "Family Integrity": {
+    "h": 75,
+    "w": 75,
+    "evidence": "Charter (d); family group meetings"
+   },
+   "Cultural Continuity": {
+    "h": 100,
+    "w": 75,
+    "evidence": "Charter (e)-(g), (i), (j)"
+   },
+   "Information Rights": {
+    "h": 75,
+    "w": 50,
+    "evidence": "Charter (l): information about personal history"
+   },
+   "Agency": {
+    "h": 75,
+    "w": 75,
+    "evidence": "participation principle; Charter (k), (q)"
+   },
+   "Consent": {
+    "h": 75,
+    "w": 25,
+    "evidence": "limited consent rules"
+   },
+   "Self-Determination": {
+    "h": 100,
+    "w": 75,
+    "evidence": "s 5C: self-determination; independent entities"
+   },
+   "Memory Preservation": {
+    "h": 75,
+    "w": 25,
+    "evidence": "Charter (m) belongings; no life-record duty found"
+   }
+  }
+ },
+ {
+  "framework": "UN Convention on the Rights of the Child",
+  "country": "International",
+  "sector": "Child Rights",
+  "summary": "Foundational international treaty establishing comprehensive human rights for all children, emphasizing protection, development, identity, and family connections.",
+  "harm_rule": "child_treaty",
+  "harm_reason": "Sets the rules for identity and family for all children.",
+  "read_note": "",
+  "domains": {
+   "Identity Continuity": {
+    "h": 100,
+    "w": 75,
+    "evidence": "arts 7, 8: registration, name, identity; art 44 state reporting"
+   },
+   "Family Integrity": {
+    "h": 100,
+    "w": 75,
+    "evidence": "arts 9, 10, 20"
+   },
+   "Cultural Continuity": {
+    "h": 75,
+    "w": 75,
+    "evidence": "arts 20(3), 30"
+   },
+   "Information Rights": {
+    "h": 75,
+    "w": 50,
+    "evidence": "art 9(4): information on absent family; no right to own records"
+   },
+   "Agency": {
+    "h": 75,
+    "w": 75,
+    "evidence": "art 12: right to be heard"
+   },
+   "Consent": {
+    "h": 75,
+    "w": 50,
+    "evidence": "art 21(a): informed consent in adoption"
+   },
+   "Self-Determination": {
+    "h": 75,
+    "w": 10,
+    "evidence": "no provision found for affected groups to shape rules"
+   },
+   "Memory Preservation": {
+    "h": 75,
+    "w": 10,
+    "evidence": "art 8(2) restore identity; no record-keeping duty found"
+   }
+  }
+ },
+ {
+  "framework": "National Inquiry into MMIWG Final Report Executive Summary",
+  "country": "Canada",
+  "sector": "Indigenous Rights / Human Rights / Gender-Based Violence",
+  "summary": "Frames systemic violence against Indigenous women, girls, and 2SLGBTQQIA people in Canada as race-based genocide, calling for a new human rights framework.",
+  "harm_rule": "indigenous",
+  "harm_reason": "Concerns removal and loss affecting Indigenous peoples, much of it permanent.",
+  "read_note": "executive summary",
+  "domains": {
+   "Identity Continuity": {
+    "h": 100,
+    "w": 50,
+    "evidence": "identity recognised in Calls for Justice"
+   },
+   "Family Integrity": {
+    "h": 100,
+    "w": 50,
+    "evidence": "family disruption; calls on child welfare"
+   },
+   "Cultural Continuity": {
+    "h": 100,
+    "w": 75,
+    "evidence": "cultural rights; disaggregated data calls"
+   },
+   "Information Rights": {
+    "h": 100,
+    "w": 50,
+    "evidence": "some information and data calls"
+   },
+   "Agency": {
+    "h": 75,
+    "w": 75,
+    "evidence": "advocates and families heard"
+   },
+   "Consent": {
+    "h": 75,
+    "w": 50,
+    "evidence": "consent named through UNDRIP"
+   },
+   "Self-Determination": {
+    "h": 100,
+    "w": 75,
+    "evidence": "self-determination; Indigenous oversight bodies recommended"
+   },
+   "Memory Preservation": {
+    "h": 100,
+    "w": 50,
+    "evidence": "records and data calls"
+   }
+  }
+ },
+ {
+  "framework": "Bill C-92: Indigenous Child and Family Services Act",
+  "country": "Canada",
+  "sector": "Indigenous Child Rights/Child and Family Services",
+  "summary": "Affirms Indigenous peoples' rights and jurisdiction over child and family services to address historical harms and over-representation.",
+  "harm_rule": "indigenous_care",
+  "harm_reason": "Care powers over Indigenous children: culture and community control can be lost for good.",
+  "read_note": "",
+  "domains": {
+   "Identity Continuity": {
+    "h": 75,
+    "w": 75,
+    "evidence": "s 11(c) know family origins; s 28 identification"
+   },
+   "Family Integrity": {
+    "h": 75,
+    "w": 75,
+    "evidence": "ss 16, 17, 15.1; s 31 five-year review"
+   },
+   "Cultural Continuity": {
+    "h": 100,
+    "w": 75,
+    "evidence": "ss 9(2), 10, 11(b)"
+   },
+   "Information Rights": {
+    "h": 75,
+    "w": 50,
+    "evidence": "ss 27-29: Minister may disclose to families; no access right"
+   },
+   "Agency": {
+    "h": 75,
+    "w": 75,
+    "evidence": "ss 9(3), 10(3)(e), 13"
+   },
+   "Consent": {
+    "h": 75,
+    "w": 1,
+    "evidence": "no consent provision found"
+   },
+   "Self-Determination": {
+    "h": 100,
+    "w": 75,
+    "evidence": "ss 8, 18-22; s 31 review with Indigenous peoples"
+   },
+   "Memory Preservation": {
+    "h": 75,
+    "w": 50,
+    "evidence": "s 28: agreements on retention of information"
+   }
+  }
+ },
+ {
+  "framework": "ICCPR",
+  "country": "International",
+  "sector": "Human Rights",
+  "summary": "International treaty establishing fundamental civil and political rights, obligating State Parties to ensure these rights without discrimination.",
+  "harm_rule": "general_treaty",
+  "harm_reason": "Broad rights for the whole population.",
+  "read_note": "",
+  "domains": {
+   "Identity Continuity": {
+    "h": 75,
+    "w": 75,
+    "evidence": "art 24: registration and name; art 40 reporting"
+   },
+   "Family Integrity": {
+    "h": 75,
+    "w": 75,
+    "evidence": "arts 17, 23"
+   },
+   "Cultural Continuity": {
+    "h": 75,
+    "w": 75,
+    "evidence": "art 27"
+   },
+   "Information Rights": {
+    "h": 75,
+    "w": 25,
+    "evidence": "art 19 general; no right to own records found"
+   },
+   "Agency": {
+    "h": 75,
+    "w": 50,
+    "evidence": "arts 14, 25"
+   },
+   "Consent": {
+    "h": 75,
+    "w": 25,
+    "evidence": "arts 7, 23: narrow consent rules"
+   },
+   "Self-Determination": {
+    "h": 75,
+    "w": 75,
+    "evidence": "art 1"
+   },
+   "Memory Preservation": {
+    "h": 50,
+    "w": 1,
+    "evidence": "no provision found"
+   }
+  }
+ },
+ {
+  "framework": "HumanAbility Submission - National Allied Health Strategy",
+  "country": "Australia",
+  "sector": "Health, Aged Care, Disability Support, Child Care",
+  "summary": "Advocates for inclusion of Allied Health Assistants in the National Allied Health Workforce Strategy, addressing shortages and improving access.",
+  "harm_rule": "workforce",
+  "harm_reason": "Shapes services but makes no decision about any person.",
+  "read_note": "March 2025 submission; June version unknown",
+  "domains": {
+   "Identity Continuity": {
+    "h": 25,
+    "w": 1,
+    "evidence": "not considered"
+   },
+   "Family Integrity": {
+    "h": 25,
+    "w": 10,
+    "evidence": "families appear only in case studies"
+   },
+   "Cultural Continuity": {
+    "h": 50,
+    "w": 50,
+    "evidence": "First Nations cultural safety named; data collection recommended only"
+   },
+   "Information Rights": {
+    "h": 25,
+    "w": 10,
+    "evidence": "workforce data only"
+   },
+   "Agency": {
+    "h": 50,
+    "w": 10,
+    "evidence": "client choice only in passing"
+   },
+   "Consent": {
+    "h": 50,
+    "w": 1,
+    "evidence": "not considered"
+   },
+   "Self-Determination": {
+    "h": 50,
+    "w": 50,
+    "evidence": "community-led and representative groups recommended"
+   },
+   "Memory Preservation": {
+    "h": 25,
+    "w": 1,
+    "evidence": "not considered"
+   }
+  }
+ },
+ {
+  "framework": "Former Forced Adoption Policies and Practices Inquiry",
+  "country": "Australia",
+  "sector": "Adoption",
+  "summary": "Senate Committee report on the Commonwealth's historical role in forced adoption — detailing harms and proposing a national redress framework.",
+  "harm_rule": "adoption",
+  "harm_reason": "Can permanently replace identity, sever family and seal records.",
+  "read_note": "recommendations only",
+  "domains": {
+   "Identity Continuity": {
+    "h": 100,
+    "w": 75,
+    "evidence": "recs 13-14: integrated birth certificates (recommendations only read)"
+   },
+   "Family Integrity": {
+    "h": 100,
+    "w": 75,
+    "evidence": "recs 15-17: contact, tracing services"
+   },
+   "Cultural Continuity": {
+    "h": 100,
+    "w": 1,
+    "evidence": "not considered in recommendations"
+   },
+   "Information Rights": {
+    "h": 100,
+    "w": 75,
+    "evidence": "rec 15: identifying information and access"
+   },
+   "Agency": {
+    "h": 75,
+    "w": 50,
+    "evidence": "affected people consulted"
+   },
+   "Consent": {
+    "h": 100,
+    "w": 25,
+    "evidence": "consent failures acknowledged"
+   },
+   "Self-Determination": {
+    "h": 75,
+    "w": 50,
+    "evidence": "apology and measures with affected people"
+   },
+   "Memory Preservation": {
+    "h": 100,
+    "w": 75,
+    "evidence": "records, exhibition"
+   }
+  }
+ },
+ {
+  "framework": "TRC Calls to Action",
+  "country": "Canada",
+  "sector": "Indigenous Rights / Child Rights",
+  "summary": "Truth and Reconciliation Commission of Canada's Calls to Action — redressing the legacy of residential schools and advancing reconciliation.",
+  "harm_rule": "indigenous",
+  "harm_reason": "Concerns removal and loss affecting Indigenous peoples, much of it permanent.",
+  "read_note": "",
+  "domains": {
+   "Identity Continuity": {
+    "h": 100,
+    "w": 50,
+    "evidence": "identity documents and names"
+   },
+   "Family Integrity": {
+    "h": 100,
+    "w": 75,
+    "evidence": "calls 1-5: keep families together; annual reports"
+   },
+   "Cultural Continuity": {
+    "h": 100,
+    "w": 75,
+    "evidence": "language and culture calls"
+   },
+   "Information Rights": {
+    "h": 100,
+    "w": 75,
+    "evidence": "calls 69-78: records and archives"
+   },
+   "Agency": {
+    "h": 75,
+    "w": 50,
+    "evidence": "survivor participation"
+   },
+   "Consent": {
+    "h": 75,
+    "w": 50,
+    "evidence": "free, prior and informed consent"
+   },
+   "Self-Determination": {
+    "h": 100,
+    "w": 75,
+    "evidence": "Indigenous collaboration; annual reporting"
+   },
+   "Memory Preservation": {
+    "h": 100,
+    "w": 75,
+    "evidence": "archives and records of children who died"
+   }
+  }
+ },
+ {
+  "framework": "Financial Information for Criminal Offenses Law",
+  "country": "Spain",
+  "sector": "Criminal Justice",
+  "summary": "Spanish Organic Law 9/2022 on using financial information to prevent, detect and prosecute criminal offences.",
+  "harm_rule": "police",
+  "harm_reason": "Police access to financial data; little bearing on family or culture.",
+  "read_note": "Organic Law 9/2022 itself; June read a parliamentary committee session record",
+  "domains": {
+   "Identity Continuity": {
+    "h": 50,
+    "w": 10,
+    "evidence": "identity data only, for investigations"
+   },
+   "Family Integrity": {
+    "h": 25,
+    "w": 1,
+    "evidence": "not considered"
+   },
+   "Cultural Continuity": {
+    "h": 0,
+    "w": 1,
+    "evidence": "not considered"
+   },
+   "Information Rights": {
+    "h": 75,
+    "w": 25,
+    "evidence": "art 12 data protection"
+   },
+   "Agency": {
+    "h": 75,
+    "w": 1,
+    "evidence": "not considered"
+   },
+   "Consent": {
+    "h": 50,
+    "w": 1,
+    "evidence": "no consent provision"
+   },
+   "Self-Determination": {
+    "h": 25,
+    "w": 1,
+    "evidence": "not considered"
+   },
+   "Memory Preservation": {
+    "h": 25,
+    "w": 50,
+    "evidence": "access logs kept and examined"
+   }
+  }
+ },
+ {
+  "framework": "Act relating to adoption",
+  "country": "Norway",
+  "sector": "Adoption",
+  "summary": "Norwegian legal act governing the processes and legal framework for adoption.",
+  "harm_rule": "adoption",
+  "harm_reason": "Can permanently replace identity, sever family and seal records.",
+  "read_note": "",
+  "domains": {
+   "Identity Continuity": {
+    "h": 100,
+    "w": 75,
+    "evidence": "right to know original parents at 18"
+   },
+   "Family Integrity": {
+    "h": 100,
+    "w": 25,
+    "evidence": "siblings in consent rules; little on contact"
+   },
+   "Cultural Continuity": {
+    "h": 100,
+    "w": 50,
+    "evidence": "duty to tell child ethnic and cultural background"
+   },
+   "Information Rights": {
+    "h": 100,
+    "w": 75,
+    "evidence": "right to information, notified in writing"
+   },
+   "Agency": {
+    "h": 75,
+    "w": 75,
+    "evidence": "s 9: child's participation"
+   },
+   "Consent": {
+    "h": 100,
+    "w": 75,
+    "evidence": "ss 9-10: informed, written, unpaid consent"
+   },
+   "Self-Determination": {
+    "h": 75,
+    "w": 1,
+    "evidence": "no provision found"
+   },
+   "Memory Preservation": {
+    "h": 100,
+    "w": 25,
+    "evidence": "applicant register; no preservation duty found"
+   }
+  }
+ },
+ {
+  "framework": "United Nations Declaration on the Rights of Indigenous Peoples",
+  "country": "International",
+  "sector": "Human Rights / Indigenous Rights",
+  "summary": "Affirms collective and individual rights of indigenous peoples, addressing historical injustices and promoting self-determination and cultural integrity.",
+  "harm_rule": "indigenous",
+  "harm_reason": "Concerns removal and loss affecting Indigenous peoples, much of it permanent.",
+  "read_note": "",
+  "domains": {
+   "Identity Continuity": {
+    "h": 100,
+    "w": 50,
+    "evidence": "arts 9, 33"
+   },
+   "Family Integrity": {
+    "h": 100,
+    "w": 50,
+    "evidence": "art 7(2) forced removal of children"
+   },
+   "Cultural Continuity": {
+    "h": 100,
+    "w": 50,
+    "evidence": "arts 8, 11-13, 31"
+   },
+   "Information Rights": {
+    "h": 100,
+    "w": 10,
+    "evidence": "art 16 media only"
+   },
+   "Agency": {
+    "h": 75,
+    "w": 50,
+    "evidence": "art 18"
+   },
+   "Consent": {
+    "h": 75,
+    "w": 50,
+    "evidence": "art 19: free, prior and informed consent"
+   },
+   "Self-Determination": {
+    "h": 100,
+    "w": 50,
+    "evidence": "arts 3, 4; art 42 follow-up, no measures set"
+   },
+   "Memory Preservation": {
+    "h": 100,
+    "w": 50,
+    "evidence": "art 13: histories"
+   }
+  }
+ }
+]
